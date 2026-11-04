@@ -95,9 +95,11 @@ public class CandidatoEntity {
     @Column(nullable = false)
     private Boolean ativo;
 
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "regiao_id", nullable = false)
-    @NotNull(message = "A região é obrigatória")
+    @Column(name = "anonimizado", nullable = false)
+    private boolean anonimizado;
+
+    @ManyToOne
+    @JoinColumn(name = "regiao_id")
     private RegiaoEntity regiao;
 
     @OneToMany(mappedBy = "candidato", fetch = FetchType.LAZY)

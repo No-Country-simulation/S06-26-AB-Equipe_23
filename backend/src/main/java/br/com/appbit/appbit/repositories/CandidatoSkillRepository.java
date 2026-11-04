@@ -16,6 +16,8 @@ public interface CandidatoSkillRepository extends JpaRepository<CandidatoSkillEn
 
     List<CandidatoSkillEntity> findByCandidato(CandidatoEntity candidato);
 
+    void deleteByCandidato_Id(Integer candidatoId);
+
     List<CandidatoSkillEntity> findBySkill(SkillEntity skill);
 
     @Query("SELECT cs FROM CandidatoSkillEntity cs WHERE cs.candidato.id = :candidatoId ORDER BY cs.nivelSkill DESC")

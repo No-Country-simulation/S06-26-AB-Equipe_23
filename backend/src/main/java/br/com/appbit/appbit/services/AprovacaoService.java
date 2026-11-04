@@ -59,7 +59,7 @@ public class AprovacaoService {
             Integer candId = extrairIdNumerico(request.candidatoId());
             if (candId != null) {
                 CandidatoEntity entity = candidatoRepository.findById(candId).orElse(null);
-                if (entity != null) {
+                if (entity != null && Boolean.TRUE.equals(entity.getAtivo())) {
                     ContatoAprovadoDTO.ContatoDTO contatoDto = new ContatoAprovadoDTO.ContatoDTO(
                             entity.getNome(),
                             entity.getEmail() != null ? entity.getEmail() : "contato." + candId + "@appbit.com.br",
@@ -123,7 +123,7 @@ public class AprovacaoService {
     }
 
     public ReprovacaoResponseDTO reprovarCandidato(ReprovacaoRequestDTO request) {
-        log.info("Registrando reprovação do candidato ID: {} com motivo: {}", request.candidatoId(), request.motivo());
+        log.info("Registrando reprovação do candidato ID: {}", request.candidatoId());
 
         FeedbackCandidatoEntity feedback = FeedbackCandidatoEntity.builder()
                 .empresaId(request.empresaId())

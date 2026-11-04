@@ -2,6 +2,8 @@ package br.com.appbit.appbit.repositories;
 
 import br.com.appbit.appbit.entities.CandidatoEntity;
 import br.com.appbit.appbit.entities.RegiaoEntity;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -11,6 +13,9 @@ import java.util.List;
 
 @Repository
 public interface CandidatoRepository extends JpaRepository<CandidatoEntity, Integer> {
+
+    List<CandidatoEntity> findByAnonimizadoFalse();
+    Page<CandidatoEntity> findByAnonimizadoFalse(Pageable pageable);
 
     List<CandidatoEntity> findByNome(String nome);
 

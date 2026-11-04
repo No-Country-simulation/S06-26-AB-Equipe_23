@@ -66,6 +66,11 @@ lowercase and a number. The same email and password can be used on the sign-in p
 view and update the candidate's own profile; candidate accounts cannot access recruiter
 screens or recruiter APIs.
 
+Authenticated candidates can request profile anonymization with `DELETE /candidato/me`.
+The operation deactivates the account, removes direct profile data and skills, clears
+free-text history, and retains non-identifying operational records. The request returns
+`204 No Content`; the account cannot be used again.
+
 ## Architecture
 
 ```mermaid

@@ -65,11 +65,13 @@ Foco: Adequação a normas corporativas rigorosas e proteção contra vazamento 
 - [x] **3.1 Criptografia em Repouso de Dados Pessoais (PII):**
   - [x] Aplicar AES-256-GCM via `@Convert` a nome, e-mail, telefone, CPF e LinkedIn do candidato.
   - [x] Exigir chave mestra (`ENCRYPTION_KEY`) fora do código e manter leitura dos dados legados.
-- [ ] **3.2 Rate Limiting e Proteção contra Abuso:**
-  - [ ] Adicionar filtro de limitação de requisições (Bucket4j ou Spring Cloud Gateway) nos endpoints `/auth/login` e `POST /match`.
-  - [ ] Configurar cabeçalhos de segurança HTTP (CSP, HSTS, X-Content-Type-Options).
-- [ ] **3.3 Gestão de Direitos do Titular (LGPD):**
-  - [ ] Criar endpoint e fluxo para exclusão/anonimização definitiva dos dados do candidato ("direito ao esquecimento").
+- [x] **3.2 Rate Limiting e Proteção contra Abuso:**
+  - [x] Limitar `POST /login` a 10 e `POST /match` a 30 requisições por minuto e por endereço IP.
+  - [x] Configurar CSP, HSTS, `X-Content-Type-Options` e `X-Frame-Options` nas respostas do backend.
+  - [ ] Usar armazenamento compartilhado para os limites antes de escalar para múltiplas instâncias.
+- [x] **3.3 Gestão de Direitos do Titular (LGPD):**
+  - [x] Permitir que o candidato autenticado solicite anonimização pelo próprio portal (`DELETE /candidato/me`).
+  - [x] Desativar a conta, remover dados diretos e skills, e limpar texto livre associado ao histórico.
 - [ ] **3.4 Cache Distribuído com Redis:**
   - [ ] Ativar Redis na nuvem e configurar anotações `@Cacheable` para consultas agregadas em [InsightsController.java](file:///c:/Repositorio/S06-26-AB-Equipe_23/backend/src/main/java/br/com/appbit/appbit/controllers/InsightsController.java).
 
@@ -106,7 +108,7 @@ Foco: Diferencial competitivo, validação comercial e geração de receita.
 | **OP-06** | Paginação no Frontend de Vagas | Fase 2 | 🟡 Média | Frontend | `[x] Concluído` | Listagem consome `GET /vagas?page=X&size=Y` com navegação visual fluida. |
 | **OP-07** | Motivo de Rejeição na Shortlist | Fase 2 | 🟡 Média | Fullstack | `[x] Concluído` | Ação de reprovação salva motivo no banco para análise de melhoria. |
 | **OP-08** | Criptografia AES-256-GCM de PII | Fase 3 | 🔴 Alta | Backend | `[x] Concluído` | PII cifrada em `dim_candidato`; chave externa obrigatória e dados legados legíveis. |
-| **OP-09** | Rate Limiting em Login e Match | Fase 3 | 🟡 Média | Backend | `[ ] Pendente` | Mais de 10 tentativas de login por minuto por IP resultam em HTTP 429. |
+| **OP-09** | Rate Limiting em Login e Match | Fase 3 | 🟡 Média | Backend | `[x] Concluído` | `POST /login` (10/min) e `POST /match` (30/min) por IP retornam HTTP 429 ao exceder; compartilhamento entre instâncias segue pendente. |
 | **OP-10** | Piloto com 3 empresas parceiras | Fase 4 | 🔴 Alta | Produto / PO | `[ ] Pendente` | Ao menos 3 processos seletivos reais executados e avaliados na plataforma. |
 | **OP-11** | Envio de E-mails Transacionais | Fase 4 | 🟡 Média | Backend | `[ ] Pendente` | Candidato aprovado recebe e-mail automático com instruções da vaga. |
 | **OP-12** | Exportação de Relatório ESG em PDF | Fase 4 | 🟢 Baixa | Fullstack | `[ ] Pendente` | Recrutador baixa PDF com gráficos e dados regionais de diversidade. |

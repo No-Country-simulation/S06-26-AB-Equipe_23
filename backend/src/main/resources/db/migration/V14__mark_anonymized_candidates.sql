@@ -1,0 +1,2 @@
+ALTER TABLE dim_candidato
+    ADD COLUMN anonimizado BOOLEAN NOT NULL DEFAULT FALSE;

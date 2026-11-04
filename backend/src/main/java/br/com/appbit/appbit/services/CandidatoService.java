@@ -7,6 +7,8 @@ import br.com.appbit.appbit.exceptions.ResourceNotFoundException;
 import br.com.appbit.appbit.mappers.CandidatoMapper;
 import br.com.appbit.appbit.repositories.CandidatoRepository;
 import br.com.appbit.appbit.repositories.CandidatoSkillRepository;
+import br.com.appbit.appbit.repositories.FeedbackCandidatoRepository;
+import br.com.appbit.appbit.repositories.MatchRepository;
 import br.com.appbit.appbit.repositories.RegiaoRepository;
 import br.com.appbit.appbit.repositories.SkillRepository;
 
@@ -14,6 +16,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -27,12 +31,14 @@ public class CandidatoService {
     private final CandidatoRepository candidatoRepository;
     private final RegiaoRepository regiaoRepository;
     private final CandidatoSkillRepository candidatoSkillRepository;
+    private final FeedbackCandidatoRepository feedbackCandidatoRepository;
+    private final MatchRepository matchRepository;
     private final SkillRepository skillRepository;
     private final CandidatoMapper candidatoMapper;
 
     @org.springframework.cache.annotation.CacheEvict(value = {"matching", "esgInsights"}, allEntries = true)
     public CandidatoResponseDTO createCandidato(CandidatoCreateDTO createDTO) {
-        log.info("Criando novo candidato com criptografia PII e consentimento LGPD: {}", createDTO.nome());
+        log.info("Criando novo candidato com criptografia PII e consentimento LGPD");
 
         Integer regiaoId = createDTO.regiaoId() != null ? createDTO.regiaoId() : 1;
         RegiaoEntity regiao = regiaoRepository.findById(regiaoId)
@@ -100,7 +106,7 @@ public class CandidatoService {
     @Transactional(readOnly = true)
     public List<CandidatoResponseDTO> listAllCandidato() {
         log.info("Listando todos os candidatos");
-        return candidatoRepository.findAll()
+        return candidatoRepository.findByAnonimizadoFalse()
                 .stream()
                 .map(candidatoMapper::toResponseDTO)
                 .collect(Collectors.toList());
@@ -109,7 +115,7 @@ public class CandidatoService {
     @Transactional(readOnly = true)
     public org.springframework.data.domain.Page<CandidatoResponseDTO> listAllCandidato(org.springframework.data.domain.Pageable pageable) {
         log.info("Listando candidatos com paginacao nativa: {}", pageable);
-        return candidatoRepository.findAll(pageable)
+        return candidatoRepository.findByAnonimizadoFalse(pageable)
                 .map(candidatoMapper::toResponseDTO);
     }
 
@@ -118,6 +124,7 @@ public class CandidatoService {
         log.info("Buscando candidato por ID: {}", candidatoId);
         CandidatoEntity candidato = candidatoRepository.findById(candidatoId)
                 .orElseThrow(() -> new ResourceNotFoundException("Candidato não encontrado com ID: " + candidatoId));
+        ensureCandidateCanBeChanged(candidato);
 
         return candidatoMapper.toResponseDTO(candidato);
     }
@@ -167,6 +174,43 @@ public class CandidatoService {
         return toPerfilDTO(salvo, email, skills);
     }
 
+    @org.springframework.cache.annotation.CacheEvict(value = {"matching", "esgInsights"}, allEntries = true)
+    public void anonimizarCandidato(Integer candidatoId) {
+        CandidatoEntity candidato = candidatoRepository.findById(candidatoId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Perfil de candidato não encontrado."));
+
+        candidatoSkillRepository.deleteByCandidato_Id(candidatoId);
+        matchRepository.anonymizeCandidateHistory(candidatoId);
+        feedbackCandidatoRepository.anonymizeCandidateHistory(
+                String.format(java.util.Locale.ROOT, "cand_%03d", candidatoId),
+                "ANONIMIZADO");
+
+        candidato.setNome("Perfil anonimizado");
+        candidato.setCargo(null);
+        candidato.setNivel("Não informado");
+        candidato.setCluster(null);
+        candidato.setCep(null);
+        candidato.setLon(null);
+        candidato.setLat(null);
+        candidato.setMunicipio(null);
+        candidato.setGrupo(null);
+        candidato.setDiversidade(null);
+        candidato.setModeloTrabalhoPreferido(null);
+        candidato.setAnosExperiencia(null);
+        candidato.setEmail(null);
+        candidato.setTelefone(null);
+        candidato.setCpf(null);
+        candidato.setLinkedin(null);
+        candidato.setConsentimentoLgpd(false);
+        candidato.setAtivo(false);
+        candidato.setAnonimizado(true);
+        candidato.setRegiao(null);
+
+        candidatoRepository.save(candidato);
+        log.info("Perfil de candidato anonimizado e desativado. ID: {}", candidatoId);
+    }
+
     private CandidatoPerfilDTO toPerfilDTO(CandidatoEntity candidato, String email, List<String> skills) {
         return new CandidatoPerfilDTO(
                 candidato.getId(),
@@ -197,6 +241,7 @@ public class CandidatoService {
 
         CandidatoEntity candidato = candidatoRepository.findById(candidatoId)
                 .orElseThrow(() -> new ResourceNotFoundException("Candidato não encontrado com ID: " + candidatoId));
+        ensureCandidateCanBeChanged(candidato);
 
         RegiaoEntity regiao = regiaoRepository.findById(updateDTO.regiaoId())
                 .orElseThrow(
@@ -225,9 +270,16 @@ public class CandidatoService {
 
         CandidatoEntity candidato = candidatoRepository.findById(candidatoId)
                 .orElseThrow(() -> new ResourceNotFoundException("Candidato não encontrado com ID: " + candidatoId));
+        ensureCandidateCanBeChanged(candidato);
 
         candidatoRepository.delete(candidato);
         log.info("Candidato deletado com sucesso. ID: {}", candidatoId);
+    }
+
+    private void ensureCandidateCanBeChanged(CandidatoEntity candidato) {
+        if (candidato.isAnonimizado()) {
+            throw new ResponseStatusException(HttpStatus.GONE, "O perfil foi anonimizado e não pode ser alterado.");
+        }
     }
 
     @Transactional(readOnly = true)

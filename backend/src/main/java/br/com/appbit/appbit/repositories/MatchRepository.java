@@ -4,6 +4,7 @@ import br.com.appbit.appbit.entities.MatchEntity;
 import br.com.appbit.appbit.entities.VagaEntity;
 import br.com.appbit.appbit.entities.CandidatoEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -41,4 +42,13 @@ public interface MatchRepository extends JpaRepository<MatchEntity, Long> {
     Long countByVaga(VagaEntity vaga);
 
     Long countByCandidato(CandidatoEntity candidato);
+
+    @Modifying
+    @Query("""
+            UPDATE MatchEntity m
+            SET m.badgeDiversidade = null,
+                m.justificativa = null
+            WHERE m.candidato.id = :candidatoId
+            """)
+    int anonymizeCandidateHistory(@Param("candidatoId") Integer candidatoId);
 }

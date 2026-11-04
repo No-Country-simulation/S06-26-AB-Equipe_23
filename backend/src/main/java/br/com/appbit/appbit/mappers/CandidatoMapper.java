@@ -18,6 +18,7 @@ public interface CandidatoMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "regiao", ignore = true)
     @Mapping(target = "candidatoSkills", ignore = true)
+    @Mapping(target = "anonimizado", constant = "false")
     @Mapping(target = "modeloTrabalhoPreferido", source = "disponibilidade")
     @Mapping(target = "anosExperiencia", source = "anosExperiencia")
     CandidatoEntity toEntity(CandidatoCreateDTO dto);

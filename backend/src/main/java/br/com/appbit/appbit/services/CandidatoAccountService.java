@@ -76,6 +76,17 @@ public class CandidatoAccountService {
                 usuario.getCandidatoId(), usuario.getEmail(), updateDTO);
     }
 
+    @org.springframework.cache.annotation.CacheEvict(value = {"matching", "esgInsights"}, allEntries = true)
+    public void anonimizarMinhaConta(String email) {
+        UsuarioEntity usuario = carregarContaCandidato(email);
+        candidatoService.anonimizarCandidato(usuario.getCandidatoId());
+        usuario.setEmail("anonimizado-" + usuario.getId() + "@invalid.appbit.local");
+        usuario.setNome("Conta anonimizada");
+        usuario.setSenhaHash(passwordEncoder.encode(java.util.UUID.randomUUID().toString()));
+        usuario.setAtivo(false);
+        usuarioRepository.save(usuario);
+    }
+
     private UsuarioEntity carregarContaCandidato(String email) {
         UsuarioEntity usuario = usuarioRepository.findByEmailIgnoreCaseAndAtivoTrue(normalizeEmail(email))
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Conta não encontrada"));

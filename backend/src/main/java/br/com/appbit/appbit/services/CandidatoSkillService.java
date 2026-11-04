@@ -15,6 +15,8 @@ import br.com.appbit.appbit.repositories.SkillRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -35,6 +37,7 @@ public class CandidatoSkillService {
         CandidatoEntity candidato = candidatoRepository.findById(createDTO.candidatoId())
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Candidato não encontrado com ID: " + createDTO.candidatoId()));
+        ensureCandidateCanBeChanged(candidato);
 
         SkillEntity skill = skillRepository.findById(createDTO.skillId())
                 .orElseThrow(() -> new ResourceNotFoundException(
@@ -65,6 +68,7 @@ public class CandidatoSkillService {
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Candidato-skill não encontrada: Candidato " + id.getCandidatoId() + ", Skill "
                                 + id.getSkillId()));
+        ensureCandidateCanBeChanged(candidatoSkill.getCandidato());
 
         return mapper.toResponseDTO(candidatoSkill);
     }
@@ -78,6 +82,7 @@ public class CandidatoSkillService {
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Candidato-skill não encontrada: Candidato " + id.getCandidatoId() + ", Skill "
                                 + id.getSkillId()));
+        ensureCandidateCanBeChanged(candidatoSkill.getCandidato());
 
         candidatoSkill.setNivelSkill(updateDTO.nivel());
 
@@ -120,5 +125,11 @@ public class CandidatoSkillService {
                 .stream()
                 .map(mapper::toResponseDTO)
                 .collect(Collectors.toList());
+    }
+
+    private void ensureCandidateCanBeChanged(CandidatoEntity candidato) {
+        if (candidato.isAnonimizado()) {
+            throw new ResponseStatusException(HttpStatus.GONE, "O perfil foi anonimizado e não pode ser alterado.");
+        }
     }
 }

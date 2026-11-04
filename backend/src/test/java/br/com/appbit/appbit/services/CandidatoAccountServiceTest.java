@@ -2,10 +2,18 @@ package br.com.appbit.appbit.services;
 
 import br.com.appbit.appbit.dtos.CandidatoAccountRegistrationRequestDTO;
 import br.com.appbit.appbit.dtos.CandidatoCreateDTO;
+import br.com.appbit.appbit.dtos.CandidatoSkillCreateDTO;
+import br.com.appbit.appbit.dtos.CandidatoUpdateDTO;
 import br.com.appbit.appbit.dtos.CandidatoPerfilUpdateDTO;
 import br.com.appbit.appbit.dtos.LoginRequestDTO;
 import br.com.appbit.appbit.dtos.LoginResponseDTO;
+import br.com.appbit.appbit.entities.CandidatoEntity;
+import br.com.appbit.appbit.entities.FeedbackCandidatoEntity;
+import br.com.appbit.appbit.repositories.CandidatoRepository;
+import br.com.appbit.appbit.repositories.CandidatoSkillRepository;
+import br.com.appbit.appbit.repositories.FeedbackCandidatoRepository;
 import br.com.appbit.appbit.repositories.RegiaoRepository;
+import br.com.appbit.appbit.repositories.SkillRepository;
 import br.com.appbit.appbit.repositories.UsuarioRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -22,10 +30,13 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -46,6 +57,24 @@ class CandidatoAccountServiceTest {
 
     @Autowired
     private UsuarioRepository usuarioRepository;
+
+    @Autowired
+    private CandidatoRepository candidatoRepository;
+
+    @Autowired
+    private CandidatoSkillRepository candidatoSkillRepository;
+
+    @Autowired
+    private FeedbackCandidatoRepository feedbackCandidatoRepository;
+
+    @Autowired
+    private CandidatoService candidatoService;
+
+    @Autowired
+    private CandidatoSkillService candidatoSkillService;
+
+    @Autowired
+    private SkillRepository skillRepository;
 
     @Autowired
     private PasswordEncoder passwordEncoder;
@@ -160,6 +189,76 @@ class CandidatoAccountServiceTest {
                                 "SenhaCandidato123",
                                 "SenhaDiferente123")));
         assertEquals(400, mismatch.getStatusCode().value());
+    }
+
+    @Test
+    void candidateCanAnonymizeTheirAccountAndHistoricalFeedback() throws Exception {
+        String email = "anonimizar-" + System.nanoTime() + "@exemplo.com";
+        Integer regionId = regiaoRepository.findAll().get(0).getId();
+        LoginResponseDTO account = candidatoAccountService.registrar(
+                new CandidatoAccountRegistrationRequestDTO(
+                        candidateProfile(email, regionId),
+                        "SenhaCandidato123",
+                        "SenhaCandidato123"));
+        Long accountId = usuarioRepository.findByEmail(email).orElseThrow().getId();
+        Integer candidateId = account.candidatoId();
+        String candidateAlias = String.format(java.util.Locale.ROOT, "cand_%03d", candidateId);
+        feedbackCandidatoRepository.save(FeedbackCandidatoEntity.builder()
+                .empresaId("empresa-anonimizacao")
+                .candidatoId(candidateAlias)
+                .decisao("REPROVADO")
+                .motivoRejeicao("FIT_TECNICO")
+                .anotacoesInternas("Informação que não deve permanecer identificável")
+                .build());
+
+        mockMvc.perform(delete("/candidato/me")
+                        .header("Authorization", "Bearer " + account.token()))
+                .andExpect(status().isNoContent());
+
+        CandidatoEntity anonymized = candidatoRepository.findById(candidateId).orElseThrow();
+        assertFalse(anonymized.getAtivo());
+        assertTrue(anonymized.isAnonimizado());
+        assertFalse(anonymized.getConsentimentoLgpd());
+        assertEquals("Perfil anonimizado", anonymized.getNome());
+        assertNull(anonymized.getEmail());
+        assertNull(anonymized.getTelefone());
+        assertNull(anonymized.getCpf());
+        assertNull(anonymized.getLinkedin());
+        assertNull(anonymized.getRegiao());
+        assertTrue(candidatoSkillRepository.findSkillsByCandidate(candidateId).isEmpty());
+
+        var historicalFeedback = feedbackCandidatoRepository.findByEmpresaId("empresa-anonimizacao");
+        assertEquals(1, historicalFeedback.size());
+        assertEquals("ANONIMIZADO", historicalFeedback.get(0).getCandidatoId());
+        assertNull(historicalFeedback.get(0).getMotivoRejeicao());
+        assertNull(historicalFeedback.get(0).getAnotacoesInternas());
+
+        var disabledAccount = usuarioRepository.findById(accountId).orElseThrow();
+        assertFalse(disabledAccount.getAtivo());
+        assertFalse(disabledAccount.getEmail().equals(email));
+        mockMvc.perform(get("/candidato/me")
+                        .header("Authorization", "Bearer " + account.token()))
+                .andExpect(status().isForbidden());
+
+        LoginResponseDTO recruiter = authService.login(
+                new LoginRequestDTO("recrutador@appbit.com.br", "Recrutador@Bit2026!"));
+        assertEquals(410, assertThrows(ResponseStatusException.class,
+                () -> candidatoService.updateCandidatoById(
+                        new CandidatoUpdateDTO(
+                                "Perfil reidentificado", null, "Sênior", null, null, null,
+                                null, null, null, null, null, true, regionId),
+                        candidateId)).getStatusCode().value());
+        Integer skillId = skillRepository.findAll().get(0).getId();
+        assertEquals(410, assertThrows(ResponseStatusException.class,
+                () -> candidatoSkillService.createCandidatoSkill(
+                        new CandidatoSkillCreateDTO(candidateId, skillId, "Avançado")))
+                .getStatusCode().value());
+        mockMvc.perform(post("/match/aprovar-candidato")
+                        .header("Authorization", "Bearer " + recruiter.token())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"candidato_id\":\"" + candidateAlias
+                                + "\",\"empresa_id\":\"empresa-anonimizacao\"}"))
+                .andExpect(status().isNotFound());
     }
 
     private CandidatoCreateDTO candidateProfile(String email, Integer regionId) {
