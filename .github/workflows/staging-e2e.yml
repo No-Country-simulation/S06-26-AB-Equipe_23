@@ -1,0 +1,64 @@
+name: E2E - AppBit Staging
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    name: E2E against isolated staging
+    runs-on: ubuntu-latest
+    environment: staging
+
+    steps:
+      - name: Check staging configuration
+        env:
+          PLAYWRIGHT_BASE_URL: ${{ vars.STAGING_FRONTEND_URL }}
+          APPBIT_TEST_EMAIL: ${{ secrets.STAGING_TEST_EMAIL }}
+          APPBIT_TEST_PASSWORD: ${{ secrets.STAGING_TEST_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$PLAYWRIGHT_BASE_URL" || -z "$APPBIT_TEST_EMAIL" || -z "$APPBIT_TEST_PASSWORD" ]]; then
+            echo "::error::Configure STAGING_FRONTEND_URL, STAGING_TEST_EMAIL, and STAGING_TEST_PASSWORD in the staging environment."
+            exit 1
+          fi
+          if [[ ! "$PLAYWRIGHT_BASE_URL" =~ ^https://[^/]*staging[^/]*(/.*)?$ ]]; then
+            echo "::error::STAGING_FRONTEND_URL must be an HTTPS URL whose hostname contains 'staging'."
+            exit 1
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium --with-deps
+
+      - name: Run staging E2E tests
+        run: npm run test:e2e
+        env:
+          PLAYWRIGHT_BASE_URL: ${{ vars.STAGING_FRONTEND_URL }}
+          APPBIT_TEST_EMAIL: ${{ secrets.STAGING_TEST_EMAIL }}
+          APPBIT_TEST_PASSWORD: ${{ secrets.STAGING_TEST_PASSWORD }}
+
+      - name: Upload E2E results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: staging-playwright-results
+          path: docs/validacao/responsividade/results.json
+          if-no-files-found: ignore

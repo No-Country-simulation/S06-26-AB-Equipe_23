@@ -26,7 +26,10 @@ Foco: Garantir que a plataforma esteja 100% disponível para testes e demonstra�
   - [x] Atualizar cron do workflow [keep-alive.yml](file:///c:/Repositorio/S06-26-AB-Equipe_23/.github/workflows/keep-alive.yml) para ping a cada 14 minutos no backend e frontend web.
   - [ ] Avaliar contratação de plano de instância contínua (ex: Render Starter ou Railway).
 - [ ] **1.2 Pipeline de Staging vs Produção:**
-  - [ ] Configurar branch `develop` conectada ao ambiente de testes (Staging).
+  - [x] Criar blueprint independente [render.staging.yaml](../render.staging.yaml), vinculado à branch `develop` e sem configurações padrão do banco.
+  - [x] Preparar CI para frontend/Data-BI e workflow E2E manual em staging.
+  - [ ] Criar/publicar a branch `develop` e provisionar um banco MySQL exclusivo para staging.
+  - [ ] Criar serviços no Render e configurar o GitHub Environment `staging` com URL e credenciais sintéticas.
   - [ ] Proteger branch `main` exigindo aprovação de PR e sucesso em todos os testes do CI.
 - [ ] **1.3 Observabilidade & Alertas de Erros:**
   - [ ] Integrar **Sentry** no frontend React para captura de erros de tela em tempo real.
