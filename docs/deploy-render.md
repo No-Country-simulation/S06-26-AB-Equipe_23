@@ -15,6 +15,7 @@ Este projeto ja esta preparado para deploy com o arquivo render.yaml na raiz.
 - render.yaml
 - render.staging.yaml
 - backend/Dockerfile
+- [Restaurar o banco MySQL](restaurar-banco-mysql.md)
 
 ## Homologacao isolada
 
