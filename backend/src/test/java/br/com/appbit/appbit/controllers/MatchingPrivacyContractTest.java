@@ -130,6 +130,14 @@ class MatchingPrivacyContractTest {
     }
 
     @Test
+    void healthEndpointExposesStatusWithoutComponentDetails() throws Exception {
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/actuator/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").exists())
+                .andExpect(jsonPath("$.components").doesNotExist());
+    }
+
+    @Test
     @WithMockUser(username = "testuser", roles = "RECRUTADOR")
     void candidatosEndpointReturnsClassicArrayWhenNotPaged() throws Exception {
         mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/candidatos"))
