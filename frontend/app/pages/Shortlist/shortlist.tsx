@@ -754,140 +754,137 @@ export default function ShortList() {
             </div>
 
             {/* Barra de Filtros Rápidos */}
-            <div
-              style={{
-                background: '#fff',
-                border: '1px solid #e2e8f0',
-                borderRadius: 8,
-                padding: '10px 14px',
-                marginBottom: 16,
-                display: 'flex',
-                alignItems: 'center',
-                gap: 12,
-                flexWrap: 'wrap',
-                fontSize: 12,
-              }}
-            >
-              <span style={{ fontWeight: 600, color: '#475569', display: 'flex', alignItems: 'center', gap: 4 }}>
-                ⚡ Filtros Rápidos:
-              </span>
-
-              {/* Status (Todos / Pendentes / Aprovados / Reprovados) */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <label style={{ color: '#64748b', fontWeight: 500 }}>Status:</label>
-                <select
-                  value={filtroStatus}
-                  onChange={(e) => setFiltroStatus(e.target.value as 'todos' | 'pendentes' | 'aprovados' | 'reprovados')}
-                  style={{ padding: '4px 8px', borderRadius: 6, border: '1px solid #cbd5e1', fontSize: 12 }}
-                >
-                  <option value="todos">Todos ({candidatos.length})</option>
-                  <option value="pendentes">Pendentes ({totalPendentes})</option>
-                  <option value="aprovados">Aprovados ({totalAprovados})</option>
-                  <option value="reprovados">Reprovados ({totalReprovados})</option>
-                </select>
+            <section className="sl-filter-bar" aria-label="Filtros da shortlist">
+              <div className="sl-filter-bar__header">
+                <h2 className="sl-filter-bar__title">
+                  <span aria-hidden="true">⚡</span>
+                  Filtros rápidos
+                </h2>
+                {temFiltroAtivo && (
+                  <button type="button" onClick={limparFiltros} className="sl-filter-clear">
+                    <span aria-hidden="true">×</span>
+                    Limpar filtros
+                  </button>
+                )}
               </div>
 
-              {/* Score Mínimo */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <label style={{ color: '#64748b', fontWeight: 500 }}>Score Mínimo:</label>
-                <select
-                  value={filtroMinScore}
-                  onChange={(e) => setFiltroMinScore(Number(e.target.value))}
-                  style={{ padding: '4px 8px', borderRadius: 6, border: '1px solid #cbd5e1', fontSize: 12 }}
-                >
-                  <option value={0}>Todos os Scores</option>
-                  <option value={70}>70%+ (Alta similaridade)</option>
-                  <option value={80}>80%+ (Forte aderência)</option>
-                  <option value={90}>90%+ (Match excelente)</option>
-                </select>
-              </div>
-
-              {/* Badge ESG / Diversidade */}
-              {badgesDisponiveis.length > 0 && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <label style={{ color: '#64748b', fontWeight: 500 }}>Badge:</label>
+              <div className="sl-filter-grid">
+                {/* Status (Todos / Pendentes / Aprovados / Reprovados) */}
+                <div className="sl-filter-field">
+                  <label htmlFor="sl-filter-status" className="sl-filter-label">
+                    Status
+                  </label>
                   <select
-                    value={filtroBadge}
-                    onChange={(e) => setFiltroBadge(e.target.value)}
-                    style={{ padding: '4px 8px', borderRadius: 6, border: '1px solid #cbd5e1', fontSize: 12 }}
+                    id="sl-filter-status"
+                    value={filtroStatus}
+                    onChange={(e) => setFiltroStatus(e.target.value as 'todos' | 'pendentes' | 'aprovados' | 'reprovados')}
+                    className="sl-filter-select"
                   >
-                    <option value="">Todas as Badges</option>
-                    {badgesDisponiveis.map((b) => (
-                      <option key={b} value={b}>
-                        {formatarTextoMvp(b)}
-                      </option>
-                    ))}
+                    <option value="todos">Todos ({candidatos.length})</option>
+                    <option value="pendentes">Pendentes ({totalPendentes})</option>
+                    <option value="aprovados">Aprovados ({totalAprovados})</option>
+                    <option value="reprovados">Reprovados ({totalReprovados})</option>
                   </select>
                 </div>
-              )}
 
-              {/* Região / Cluster */}
-              {regioesDisponiveis.length > 0 && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <label style={{ color: '#64748b', fontWeight: 500 }}>Região:</label>
+                {/* Score Mínimo */}
+                <div className="sl-filter-field">
+                  <label htmlFor="sl-filter-score" className="sl-filter-label">
+                    Score mínimo
+                  </label>
                   <select
-                    value={filtroRegiao}
-                    onChange={(e) => setFiltroRegiao(e.target.value)}
-                    style={{ padding: '4px 8px', borderRadius: 6, border: '1px solid #cbd5e1', fontSize: 12 }}
+                    id="sl-filter-score"
+                    value={filtroMinScore}
+                    onChange={(e) => setFiltroMinScore(Number(e.target.value))}
+                    className="sl-filter-select"
                   >
-                    <option value="">Todas as Regiões</option>
-                    {regioesDisponiveis.map((r) => (
-                      <option key={r} value={r}>
-                        📍 {formatarTextoMvp(r)}
-                      </option>
-                    ))}
+                    <option value={0}>Todos os Scores</option>
+                    <option value={70}>70%+ (Alta similaridade)</option>
+                    <option value={80}>80%+ (Forte aderência)</option>
+                    <option value={90}>90%+ (Match excelente)</option>
                   </select>
                 </div>
-              )}
 
-              {/* Modelo de Trabalho */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <label style={{ color: '#64748b', fontWeight: 500 }}>Modelo:</label>
-                <select
-                  value={filtroModelo}
-                  onChange={(e) => setFiltroModelo(e.target.value)}
-                  style={{ padding: '4px 8px', borderRadius: 6, border: '1px solid #cbd5e1', fontSize: 12 }}
-                >
-                  <option value="">Todos</option>
-                  <option value="remoto">Remoto</option>
-                  <option value="hibrido">Híbrido</option>
-                  <option value="presencial">Presencial</option>
-                </select>
+                {/* Badge ESG / Diversidade */}
+                {badgesDisponiveis.length > 0 && (
+                  <div className="sl-filter-field">
+                    <label htmlFor="sl-filter-badge" className="sl-filter-label">
+                      Badge
+                    </label>
+                    <select
+                      id="sl-filter-badge"
+                      value={filtroBadge}
+                      onChange={(e) => setFiltroBadge(e.target.value)}
+                      className="sl-filter-select"
+                    >
+                      <option value="">Todas as Badges</option>
+                      {badgesDisponiveis.map((b) => (
+                        <option key={b} value={b}>
+                          {formatarTextoMvp(b)}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+
+                {/* Região / Cluster */}
+                {regioesDisponiveis.length > 0 && (
+                  <div className="sl-filter-field">
+                    <label htmlFor="sl-filter-region" className="sl-filter-label">
+                      Região
+                    </label>
+                    <select
+                      id="sl-filter-region"
+                      value={filtroRegiao}
+                      onChange={(e) => setFiltroRegiao(e.target.value)}
+                      className="sl-filter-select"
+                    >
+                      <option value="">Todas as Regiões</option>
+                      {regioesDisponiveis.map((r) => (
+                        <option key={r} value={r}>
+                          📍 {formatarTextoMvp(r)}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+
+                {/* Modelo de Trabalho */}
+                <div className="sl-filter-field">
+                  <label htmlFor="sl-filter-model" className="sl-filter-label">
+                    Modelo
+                  </label>
+                  <select
+                    id="sl-filter-model"
+                    value={filtroModelo}
+                    onChange={(e) => setFiltroModelo(e.target.value)}
+                    className="sl-filter-select"
+                  >
+                    <option value="">Todos</option>
+                    <option value="remoto">Remoto</option>
+                    <option value="hibrido">Híbrido</option>
+                    <option value="presencial">Presencial</option>
+                  </select>
+                </div>
+
+                {/* Ordenação */}
+                <div className="sl-filter-field">
+                  <label htmlFor="sl-filter-order" className="sl-filter-label">
+                    Ordenar
+                  </label>
+                  <select
+                    id="sl-filter-order"
+                    value={ordenacao}
+                    onChange={(e) => setOrdenacao(e.target.value)}
+                    className="sl-filter-select"
+                  >
+                    <option value="score_desc">Maior Score</option>
+                    <option value="score_asc">Menor Score</option>
+                    <option value="exp_desc">Mais Experiência</option>
+                  </select>
+                </div>
               </div>
-
-              {/* Ordenação */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginLeft: 'auto' }}>
-                <label style={{ color: '#64748b', fontWeight: 500 }}>Ordenar:</label>
-                <select
-                  value={ordenacao}
-                  onChange={(e) => setOrdenacao(e.target.value)}
-                  style={{ padding: '4px 8px', borderRadius: 6, border: '1px solid #cbd5e1', fontSize: 12 }}
-                >
-                  <option value="score_desc">Maior Score</option>
-                  <option value="score_asc">Menor Score</option>
-                  <option value="exp_desc">Mais Experiência</option>
-                </select>
-              </div>
-
-              {temFiltroAtivo && (
-                <button
-                  type="button"
-                  onClick={limparFiltros}
-                  style={{
-                    background: '#f1f5f9',
-                    border: '1px solid #cbd5e1',
-                    borderRadius: 6,
-                    padding: '4px 10px',
-                    color: '#475569',
-                    fontSize: 11,
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                  }}
-                >
-                  ✕ Limpar filtros
-                </button>
-              )}
-            </div>
+            </section>
 
             {carregando && (
               <div className="sl-empty">
