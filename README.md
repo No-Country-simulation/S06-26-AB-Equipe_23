@@ -300,6 +300,7 @@ Additional project documentation is available in the `docs/` directory, includin
 - [Checklist Operacional — Próximos Passos (Pós-MVP)](docs/CHECKLIST_PROXIMOS_PASSOS.md) — Tarefas práticas, prioridades e critérios de aceite pós-MVP.
 - [Roadmap de Evolução Técnica](docs/ROADMAP_EVOLUCAO_MVP.md) — Evolução arquitetural, infraestrutura e produto.
 - [Relatório de Evolução e Qualidade](docs/RELATORIO_EVOLUCAO_E_QUALIDADE.md) — Métricas de teste, diagnóstico de cold start e qualidade.
+- [Relatório de atividades — 28/12/2026](docs/relatorio-atividades-2026-12-28.md) — Banco Raff, melhorias visuais, segurança e validações do dia.
 - [Contrato da API](docs/contrato-api.md) — Especificação dos endpoints e payloads REST.
 - [Cálculo do Score de Match](docs/score-match.md) — Regras de pontuação, pesos e anonimização de candidatos.
 - [Dashboards e Medidas DAX do Power BI](docs/power-bi-medidas-dax.md) — Documentação da camada analítica e BI.
