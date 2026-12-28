@@ -167,7 +167,49 @@ a:hover {
 .sl-topbar__right {
   display: flex;
   align-items: center;
+  gap: 12px;
   flex-shrink: 0;
+}
+
+.sl-badge-esg {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: var(--r-full);
+  background: var(--sl-purple-light);
+  color: var(--sl-purple);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sl-btn-logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 6px 12px;
+  border: 1px solid var(--sl-border-s);
+  border-radius: var(--r-md);
+  background: var(--sl-white);
+  color: var(--sl-ink);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+.sl-btn-logout:hover {
+  background: var(--sl-sand);
+}
+
+.sl-mobile-vaga-selector {
+  display: none;
+}
+
+.sl-mobile-vaga-label {
+  color: var(--sl-muted);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .sl-vaga-select {
@@ -687,6 +729,15 @@ a:hover {
   /* Sidebar some, select do topbar aparece */
   .sl-sidebar {
     display: none;
+  }
+  .sl-mobile-vaga-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: var(--sl-white);
+    border-bottom: 0.5px solid var(--sl-border);
+    flex-shrink: 0;
   }
   .sl-vaga-select {
     display: block;

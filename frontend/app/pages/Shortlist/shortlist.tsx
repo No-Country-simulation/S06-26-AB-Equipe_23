@@ -665,7 +665,7 @@ export default function ShortList() {
               id="sl-mobile-vagas"
               value={vagaId}
               onChange={(e) => navigate(`/shortlist?vaga=${e.target.value}`)}
-              className="sl-mobile-vaga-select"
+              className="sl-vaga-select"
             >
               <option value="mvp-oficial">Analista de Dados Júnior (Oficial)</option>
               {todasVagas.map((v) => (
