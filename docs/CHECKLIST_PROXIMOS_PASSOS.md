@@ -103,7 +103,7 @@ Foco: Diferencial competitivo, validação comercial e geração de receita.
 |---|---|---|---|---|---|---|
 | **OP-01** | Ajustar Ping / Keep-Alive de 14 min | Fase 1 | 🔴 Alta | DevOps | `[x] Concluído` | Workflow atualizado a cada 14 min para backend e frontend web. |
 | **OP-02** | Configurar Sentry no Front e Back | Fase 1 | 🔴 Alta | Fullstack | `[ ] Pendente` | Erros não capturados geram alerta automático com stack trace completo. |
-| **OP-03** | Implementar execução Playwright no CI | Fase 1 | 🟡 Média | QA / DevOps | `[x] Concluído` | Workflow `full-mvp-ci.yml` inclui o job e2e com fallback de credenciais; a última execução formal continua pendente. |
+| **OP-03** | Implementar execução Playwright no CI | Fase 1 | 🟡 Média | QA / DevOps | `[x] Concluído` | Workflow `full-mvp-ci.yml` executa frontend, backend, Data/BI e E2E; a execução #127 terminou com sucesso. |
 | **OP-13** | Obter resultado final da suíte Playwright | Fase 1 | 🟡 Média | QA / DevOps | `[x] Concluído` | 3 testes passaram em 390x844, 768x1024 e 1366x768, cobrindo 30 verificações. |
 | **OP-14** | Corrigir CORS do backend publicado | Fase 1 | 🔴 Alta | Backend / DevOps | `[x] Concluído` | Deploy validado por preflight `200` em `http://127.0.0.1:5173`. |
 | **OP-15** | Resolver vulnerabilidade JJWT | Fase 1 | 🔴 Alta | Backend | `[ ] Bloqueado` | GHSA-j78m-9g88-c867/CVE-2026-142242 continua sem versão corrigida publicada até a versão 0.13.0. |

@@ -12,6 +12,7 @@
 - Diagnostico inicial confirmou bloqueio CORS entre `http://127.0.0.1:5173` e `https://appbit-backend-0v3u.onrender.com`.
 - O preflight publicado passou com `200` e o header `Access-Control-Allow-Origin` correto.
 - A suite final passou em 390x844, 768x1024 e 1366x768: 3 testes, 30 combinacoes de rota/resolucao, 0 falhas.
+- A execucao CI #127 terminou com sucesso em backend, frontend, Data/BI e Playwright no commit `f060012`.
 - Evidencias atualizadas em `docs/validacao/responsividade/` e resultado estruturado em `results.json`.
 - A CI identificou duas fragilidades corrigidas no workflow e no teste: o teste de privacidade deixou de depender de uma quantidade fixa de candidatos e o Playwright passou a aguardar o Vite antes da execucao.
 - O Playwright passou a localizar o primeiro card de vaga pelo titulo visivel, pois a classe CSS interna nao compoe o contrato de selecao da interface.
@@ -30,5 +31,3 @@
 - Confirmar o valor de `APP_CORS_ALLOWED_ORIGINS` no painel do Render e manter as origens da plataforma.
 - Confirmar no painel do Render se Raff corresponde a homologacao ou producao e se backups recorrentes estao habilitados.
 - O alerta JJWT GHSA-j78m-9g88-c867/CVE-2026-142242 permanece aberto; o advisory informa que todas as versoes ate 0.13.0 sao afetadas e que nao existe versao corrigida publicada.
-- Confirmar no painel do Render se Raff corresponde a homologacao ou producao e se backups recorrentes estao habilitados.
-- Autenticar o `gh` localmente para consultar o estado atual do alerta JJWT identificado anteriormente.

@@ -56,6 +56,6 @@ Atualização de 29/12/2026: o bloqueio CORS foi corrigido e publicado. A execu�
 Os commits `f14abbc`, `5219fec`, `5f94abf` e `26fc4bd` já estavam sincronizados com `origin/main` antes deste relatório.
 
 1. Confirmar no Render se o serviço que usa Raff é de homologação ou produção e se a troca de banco corresponde ao ambiente desejado.
-2. Reexecutar os E2E até obter um resultado final do Playwright.
+2. ~~Reexecutar os E2E até obter um resultado final do Playwright.~~ **Concluído em 29/12/2026: CI #127 passou em backend, frontend, Data/BI e Playwright.**
 3. Consultar o estado atual do alerta JJWT no GitHub.
 4. Se a necessidade ainda for configurar backups automáticos na Raff, confirmar a cobertura e a retenção disponíveis no plano e ativar/verificar essa política no painel. A restauração do dump não comprova que backups recorrentes estejam configurados.
