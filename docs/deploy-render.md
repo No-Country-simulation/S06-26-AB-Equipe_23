@@ -23,37 +23,48 @@ O arquivo `render.staging.yaml` define servicos separados para homologacao e aco
 somente a branch `develop`. Ele nao altera o blueprint de producao (`render.yaml`).
 
 Quando nao houver orcamento para provisionar um segundo servidor MySQL, use o mesmo
-servidor da Raff em um schema separado, por exemplo `appbit_homologacao`. Esta e uma
+servidor da Raff em um schema separado, como o `appbit_homolog` ja criado. Esta e uma
 isolamento por schema, nao por infraestrutura: a aplicacao deve usar credenciais,
 dados, variaveis e URLs exclusivos da homologacao. Os dois ambientes nao devem compartilhar
 credenciais, secrets de JWT/cifragem ou contas com dados reais.
 
+Na instancia Raff atual, o banco `appbit_homolog` esta vazio e o usuario
+`appbit_homolog_app` tem permissao de leitura e escrita somente nele. A conta
+`appbit_homolog_migrator` tem a role `Owner (migrations)` somente nesse banco; o backend
+usa essa conta para Flyway e mantem a conta de runtime com menos privilegios. O banco
+`defaultdb` e as credenciais de producao nao foram alterados.
+
 O modelo mais seguro e o seguinte:
 
 - Produção: host Raff + schema `defaultdb` ou o schema atualmente usado.
-- Homologação: mesmo host/porta Raff + schema exclusivo `appbit_homologacao`.
+- Homologação: mesmo host/porta Raff + schema exclusivo `appbit_homolog`.
 - O frontend e o backend de staging possuem URLs próprias.
 - O banco de staging contém somente dados sintéticos e uma conta de teste dedicada.
 - Alteracoes destrutivas nunca são executadas contra o schema de produção.
 
-Antes de criar os servicos:
+### Estado atual e passos restantes
 
-1. Crie e publique a branch `develop` no GitHub. Ela ainda precisa ser criada no remoto.
-2. Confirme que o usuario da Raff pode criar ou acessar um schema exclusivo de staging.
-   Se o plano não permitir um schema separado, mantenha apenas a homologacao local e
-   use a producao somente para smoke tests controlados.
-3. No Render, crie um Blueprint apontando para `render.staging.yaml` e confirme que os
-   dois servicos estao ligados a `develop`.
-4. Configure as variaveis `DB_HOST_APPBIT`, `DB_PORT_APPBIT`, `DB_NAME_APPBIT`,
-   `DB_USER_APPBIT`, `DB_PASSWORD_APPBIT` e `DB_SSL_MODE` com o host da Raff e o schema
-   exclusivo de staging.
-   O blueprint nao fornece defaults de conexao para impedir uso acidental do banco local
-   ou de producao.
-5. Se o Render gerar URLs diferentes das declaradas no blueprint, atualize
+O Blueprint `appbit-staging` ja foi criado para a branch `develop`, sem alterar os
+servicos de producao. O primeiro deploy do backend falhou com MySQL 1045 (`Access denied`)
+para `appbit_homolog_app`. Isso indica falha de autenticacao/conexao da conta de runtime;
+nao e a falha de permissao DDL do Flyway. O usuario migrador separado trata o requisito
+de DDL assim que a conexao de runtime estiver corrigida.
+
+1. Mantenha a branch `develop` atualizada com as alteracoes destinadas a homologacao e
+   confirme no Blueprint que os servicos continuam ligados a `develop`.
+2. Configure `DB_HOST_APPBIT`, `DB_PORT_APPBIT`, `DB_NAME_APPBIT`, `DB_USER_APPBIT`,
+   `DB_PASSWORD_APPBIT`, `DB_MIGRATION_USER_APPBIT`, `DB_MIGRATION_PASSWORD_APPBIT` e
+   `DB_SSL_MODE` no backend de staging. Use o banco `appbit_homolog`, a conta de runtime
+   `appbit_homolog_app` e a conta de migracao `appbit_homolog_migrator`. Insira as duas
+   senhas diretamente nos campos secretos do Render; nao as coloque no repositorio ou no chat.
+   Reinsira a senha de runtime a partir do gerenciador de senhas para corrigir o 1045.
+3. Se o Render gerar URLs diferentes das declaradas no blueprint, atualize
    `APP_FRONTEND_URL`, `APP_CORS_ALLOWED_ORIGINS` no backend e `VITE_API_URL` no frontend
    com as URLs efetivas; faca novo deploy do frontend apos alterar `VITE_API_URL`.
-6. Valide `/actuator/health` e o fluxo de login. A primeira inicializacao executa Flyway
+4. Valide `/actuator/health` e o fluxo de login. A primeira inicializacao executa Flyway
    apenas no banco de staging.
+5. Crie o GitHub Environment `staging` com `STAGING_FRONTEND_URL` e credenciais sinteticas
+   para o workflow E2E manual.
 
 O Render pode cobrar por recursos fora do plano gratuito; confira o plano e os custos
 antes de confirmar o Blueprint. A homologacao nao deve receber uma copia de dados
@@ -97,6 +108,8 @@ somente depois de configurar o proxy de forma confiavel.
 - DB_NAME_APPBIT: schema da aplicacao
 - DB_USER_APPBIT: usuario do banco
 - DB_PASSWORD_APPBIT: senha do banco
+- DB_MIGRATION_USER_APPBIT e DB_MIGRATION_PASSWORD_APPBIT: credenciais do Flyway; opcionais
+  em ambientes existentes (sem elas, o Flyway usa as credenciais de runtime).
 - DB_SSL_MODE: DISABLED ou REQUIRED conforme seu provedor
 - JWT_SECRET: segredo JWT (32+ caracteres)
 - JWT_EXPIRATION_MS: 86400000

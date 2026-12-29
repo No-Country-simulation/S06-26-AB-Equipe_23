@@ -28,8 +28,11 @@ Foco: Garantir que a plataforma esteja 100% disponível para testes e demonstra�
 - [ ] **1.2 Pipeline de Staging vs Produção:**
   - [x] Criar blueprint independente [render.staging.yaml](../render.staging.yaml), vinculado à branch `develop` e sem configurações padrão do banco.
   - [x] Preparar CI para frontend/Data-BI e workflow E2E manual em staging.
-  - [ ] Criar/publicar a branch `develop` e provisionar um schema MySQL exclusivo de staging no servidor Raff disponível.
-  - [ ] Criar serviços no Render e configurar o GitHub Environment `staging` com URLs e credenciais sintéticas.
+  - [x] Criar o banco Raff `appbit_homolog`, o usuário de runtime `appbit_homolog_app` (leitura/escrita) e o usuário `appbit_homolog_migrator` (migrations), restritos a esse banco.
+  - [x] Publicar a branch remota `develop` a partir do commit atual de `main`.
+  - [x] Criar o Blueprint `appbit-staging` no Render, vinculado a `develop` e a `render.staging.yaml`.
+  - [ ] Corrigir a senha da conta de runtime no Render, configurar as credenciais do migrador e validar os deploys/healthcheck.
+  - [ ] Criar o GitHub Environment `staging` com URLs e credenciais sintéticas.
   - [ ] Proteger branch `main` exigindo aprovação de PR e sucesso em todos os testes do CI.
 - [ ] **1.3 Observabilidade & Alertas de Erros:**
   - [ ] Integrar **Sentry** no frontend React para captura de erros de tela em tempo real.
@@ -107,7 +110,8 @@ Foco: Diferencial competitivo, validação comercial e geração de receita.
 | **OP-13** | Obter resultado final da suíte Playwright | Fase 1 | 🟡 Média | QA / DevOps | `[x] Concluído` | 3 testes passaram em 390x844, 768x1024 e 1366x768, cobrindo 30 verificações. |
 | **OP-14** | Corrigir CORS do backend publicado | Fase 1 | 🔴 Alta | Backend / DevOps | `[x] Concluído` | Deploy validado por preflight `200` em `http://127.0.0.1:5173`. |
 | **OP-15** | Resolver vulnerabilidade JJWT | Fase 1 | 🔴 Alta | Backend | `[ ] Bloqueado` | GHSA-j78m-9g88-c867/CVE-2026-142242 continua sem versão corrigida publicada até a versão 0.13.0. |
-| **OP-16** | Confirmar ambiente e backups da Raff | Fase 1 | 🔴 Alta | DevOps / Infra | `[ ] Bloqueado` | Exige acesso ao painel do Render/Raff para confirmar produção/homologação e retenção de backups. |
+| **OP-16** | Confirmar ambiente e backups da Raff | Fase 1 | 🔴 Alta | DevOps / Infra | `[x] Concluído` | Raff confirmou o banco isolado de homologação e backups automáticos abrangendo os bancos da instância; validar deploy no Render permanece pendente em OP-17. |
+| **OP-17** | Validar deploy do staging no Render | Fase 1 | 🔴 Alta | DevOps / Backend | `[ ] Pendente` | Credenciais Raff configuradas sem exposição; backend responde `/actuator/health` e frontend carrega sem erro de CORS. |
 
 | **OP-04** | Tela de Cadastro de Candidatos | Fase 2 | 🔴 Alta | Fullstack | `[x] Concluído` | Candidato cadastra perfil público com skills e recebe ID anônimo. |
 | **OP-05** | Checkbox de Termos e LGPD | Fase 2 | 🔴 Alta | Fullstack | `[x] Concluído` | Consentimento explícito e banner de Blind Screening integrados. |
