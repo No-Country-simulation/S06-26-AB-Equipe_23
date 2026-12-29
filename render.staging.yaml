@@ -20,7 +20,7 @@ services:
       - key: DB_PASSWORD_APPBIT
         sync: false
       - key: DB_MIGRATION_USER_APPBIT
-        sync: false
+        value: appbit_homolog_migrator
       - key: DB_MIGRATION_PASSWORD_APPBIT
         sync: false
       - key: DB_SSL_MODE
