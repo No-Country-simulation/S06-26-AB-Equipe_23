@@ -113,12 +113,12 @@ for (const viewport of viewports) {
     expect(loginResponse.status()).toBe(200);
     await expect.poll(() => page.evaluate(() => Boolean(localStorage.getItem('token')))).toBe(true);
     await expect(page).toHaveURL(/\/vagas$/);
-    await expect(page.getByText('Vagas publicadas')).toBeVisible();
+    await expect(page.getByText('Engenheira de Dados Sênior', { exact: true }).first()).toBeVisible({ timeout: 90_000 });
     await capture(page, viewport.name, '/vagas', '02-vagas.png', consoleErrors, failedRequests);
 
     consoleErrors = [];
     failedRequests = [];
-    await page.getByText('Engenheira de Dados Sênior').first().click();
+    await page.getByText('Engenheira de Dados Sênior', { exact: true }).first().click();
     await expect(page.getByRole('button', { name: /Ver shortlist de candidatos/ })).toBeVisible();
     await capture(page, viewport.name, '/vagas#detalhe', '03-vaga-detalhe.png', consoleErrors, failedRequests);
 

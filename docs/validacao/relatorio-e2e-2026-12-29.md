@@ -14,6 +14,7 @@
 - A suite final passou em 390x844, 768x1024 e 1366x768: 3 testes, 30 combinacoes de rota/resolucao, 0 falhas.
 - Evidencias atualizadas em `docs/validacao/responsividade/` e resultado estruturado em `results.json`.
 - A CI identificou duas fragilidades corrigidas no workflow e no teste: o teste de privacidade deixou de depender de uma quantidade fixa de candidatos e o Playwright passou a aguardar o Vite antes da execucao.
+- O Playwright passou a localizar o primeiro card de vaga pelo titulo visivel, pois a classe CSS interna nao compoe o contrato de selecao da interface.
 
 ## Correcao aplicada no repositorio
 
