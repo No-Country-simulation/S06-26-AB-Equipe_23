@@ -47,6 +47,8 @@ Commit publicado: `26fc4bd`.
 - A evidência gerada pela suíte registra **30 de 30 verificações rota/resolução aprovadas**, em `390x844`, `768x1024` e `1366x768`, sem overflow horizontal, erros de console ou requisições falhas.
 - **Limitação:** o executor da validação excedeu o tempo limite durante a etapa de testes e gravou o resultado como incompleto. Portanto, apesar das verificações registradas como aprovadas, não há confirmação formal de que o processo Playwright terminou com sucesso. O E2E deve ser considerado pendente até uma execução que retorne o resultado final.
 
+A evidência histórica das 30 combinações de rota/resolução está em [docs/validacao/responsividade](./validacao/responsividade/). Os registros antigos também foram classificados no [índice de validação](./validacao/README.md) para evitar que sejam confundidos com uma validação atual da `main`.
+
 ## Publicação e itens pendentes
 
 Os commits `f14abbc`, `5219fec`, `5f94abf` e `26fc4bd` já estavam sincronizados com `origin/main` antes deste relatório.

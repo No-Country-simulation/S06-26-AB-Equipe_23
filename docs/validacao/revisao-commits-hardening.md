@@ -1,5 +1,7 @@
 # Revisao dos commits de hardening
 
+> Documento historico do lote de 10/07/2026. As conclusoes abaixo referem-se aos commits da branch daquela revisao. O estado atual deve ser confirmado pelos resultados mais recentes indicados no [indice da pasta](README.md).
+
 Revisao individual executada sem reescrever o historico.
 
 | Commit | Objetivo e arquivos | Aderencia | Teste | Risco e regressao | Segredos ou alteracao alheia |

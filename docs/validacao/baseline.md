@@ -1,5 +1,7 @@
 # Baseline de endurecimento do MVP
 
+> Documento historico do lote de 10/07/2026. Os resultados abaixo descrevem a branch e o ambiente daquela revisao, nao o estado atual da `main`. Consulte o [indice da pasta](README.md) e o [relatorio de 28/12/2026](../relatorio-atividades-2026-12-28.md) para o estado mais recente.
+
 ## Origem
 
 - Data: 2026-07-10
@@ -59,7 +61,7 @@ python scripts/valida_integracao_bi.py
 
 ## Limitacoes conhecidas
 
-- Nao ha suite automatizada de frontend ou Playwright configurada no projeto.
+- Nesta origem, nao havia suite automatizada de frontend ou Playwright configurada no projeto.
 - O teste do backend em H2 leva alguns minutos e emite avisos de compatibilidade de Flyway/H2 e carregamento dinamico do Mockito.
 - Nenhuma credencial ou dado do ambiente de producao sera usado ou alterado nesta branch.
 - Nenhum push, merge, PR ou deploy faz parte desta execucao.

@@ -1,8 +1,12 @@
 # Relatorio final de hardening do MVP
 
+> Documento historico de 10/07/2026. O veredito local abaixo nao constitui uma revalidacao da `main` atual. A leitura consolidada da validacao deve seguir o [indice da pasta](README.md).
+
 ## Veredito
 
-APROVADO localmente. Os contratos de matching, autenticacao, build, Data/BI e responsividade passaram. Playwright foi adicionado como dependencia de desenvolvimento e validou 30 combinacoes de rota e viewport.
+**Resultado historico: APROVADO LOCALMENTE naquela branch.** Os contratos de matching, autenticacao, build, Data/BI e responsividade passaram na execucao local. Playwright foi adicionado como dependencia de desenvolvimento e registrou 30 combinacoes de rota e viewport.
+
+Esta aprovacao nao substitui o status formal atual do E2E. O resultado de 28/12/2026 informa que uma execucao posterior teve timeout e deixou o Playwright sem encerramento confirmado.
 
 ## Origem e branch
 

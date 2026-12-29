@@ -1,5 +1,7 @@
 # Validacao responsiva local
 
+> Evidencia historica de 10/07/2026. Os registros abaixo representam as verificacoes individuais que foram capturadas naquela execucao. Uma reexecucao posterior pode ser diferente; o estado atual consolidado esta no [indice da validacao](../README.md) e no [relatorio de 28/12/2026](../../relatorio-atividades-2026-12-28.md).
+
 Execucao realizada em 2026-07-10 contra a branch `fix/mvp-hardening-completo`, com frontend Vite local e backend Spring Boot usando H2. O teste verificou overflow horizontal, erros de console, falhas de requisicao, login, logout e bloqueio de retorno a rotas protegidas.
 
 | Resolucao | Rota | Resultado | Overflow | Console | Evidencia | Observacao |
@@ -36,3 +38,9 @@ Execucao realizada em 2026-07-10 contra a branch `fix/mvp-hardening-completo`, c
 | 1366x768 | `/mentorias` | APROVADO | Nao | 0 | [10-mentorias.png](1366x768/10-mentorias.png) | Cards carregados |
 
 O arquivo [results.json](results.json) contem o resultado estruturado produzido pelo teste. Nenhuma captura contem senha, token, cabecalho de autenticacao ou contato liberado apos aprovacao.
+
+## Status do processo Playwright
+
+Em 10/07/2026, o lote local foi registrado como 30 verificacoes aprovadas.
+
+Em 28/12/2026, o executor excedeu o tempo limite na etapa de testes. Embora os checks de rota/resolucao tenham registrado resultado aprovado, o processo final nao teve confirmacao formal de encerramento. Por isso, **a nova execucao deve ser considerada pendente** até haver um resultado final `passed` da suite.
