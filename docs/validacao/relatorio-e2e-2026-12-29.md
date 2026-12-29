@@ -19,6 +19,7 @@
   - `http://localhost:*`
   - `http://127.0.0.1:*`
 - Mantidas as origens do Vercel e Render ja previstas.
+- O filtro de CORS do Spring Security recebeu uma `CorsConfigurationSource` explicita, alem da configuracao MVC.
 - Suite backend completa: **80 testes aprovados**, sem falhas ou erros.
 
 ## Pendencias externas
