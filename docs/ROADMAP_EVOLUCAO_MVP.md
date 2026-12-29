@@ -72,7 +72,7 @@ Para o acompanhamento detalhado de execução, prazos e responsáveis, consulte 
   - [x] Mitigar cold start no Render com ping de 14 min no workflow de keep-alive.
   - [ ] Configurar monitoramento de erros em tempo real (Sentry) no frontend e backend.
   - [x] Incluir testes E2E com Playwright na esteira de CI do GitHub Actions.
-  - [ ] Confirmar o encerramento formal da última execução Playwright em estado `passed`.
+  - [x] Confirmar o encerramento formal da última execução Playwright em estado `passed` (3 testes aprovados; 30 verificações).
 - [ ] **Médio Prazo (2 a 4 semanas):**
   - [x] Implementar o Portal do Candidato com formulário de cadastro e consentimento LGPD.
   - [x] Integrar paginação visual no frontend para grandes volumes de vagas e candidatos.

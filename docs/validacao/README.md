@@ -11,7 +11,7 @@ Este diretorio concentra a evidência historica de validacao. Os documentos pode
 | [relatorio-final-hardening-2026-07-10.md](relatorio-final-hardening-2026-07-10.md) | Resultado local de 10/07/2026 | Historico: veredito daquela branch; nao substitui uma execucao na branch atual |
 | [responsividade/README.md](responsividade/README.md) | Capturas de responsividade de 10/07/2026 | Evidencia pontual das 30 combinacoes; nao comprova sozinho uma execucao Playwright formal concluida |
 | [../relatorio-atividades-2026-12-28.md](../relatorio-atividades-2026-12-28.md) | Atividades consolidadas de 28/12/2026 | Fonte atual para banco, visual, dependencias, health check e pendencias |
-| [relatorio-e2e-2026-12-29.md](relatorio-e2e-2026-12-29.md) | Revalidacao Playwright de 29/12/2026 | Estado atual da execucao, causa CORS e pendencias externas |
+| [relatorio-e2e-2026-12-29.md](relatorio-e2e-2026-12-29.md) | Revalidacao Playwright de 29/12/2026 | Resultado atual concluido: CORS corrigido e 30 verificacoes aprovadas |
 
 ## Regra de leitura
 

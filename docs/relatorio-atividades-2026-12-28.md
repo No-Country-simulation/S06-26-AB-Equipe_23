@@ -49,6 +49,8 @@ Commit publicado: `26fc4bd`.
 
 A evidência histórica das 30 combinações de rota/resolução está em [docs/validacao/responsividade](./validacao/responsividade/). Os registros antigos também foram classificados no [índice de validação](./validacao/README.md) para evitar que sejam confundidos com uma validação atual da `main`.
 
+Atualização de 29/12/2026: o bloqueio CORS foi corrigido e publicado. A execução Playwright final terminou com 3 testes aprovados, cobrindo 30 verificações em todos os viewports. Consulte o [relatório E2E atualizado](./validacao/relatorio-e2e-2026-12-29.md).
+
 ## Publicação e itens pendentes
 
 Os commits `f14abbc`, `5219fec`, `5f94abf` e `26fc4bd` já estavam sincronizados com `origin/main` antes deste relatório.

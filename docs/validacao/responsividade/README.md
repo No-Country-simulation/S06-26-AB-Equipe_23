@@ -44,3 +44,5 @@ O arquivo [results.json](results.json) contem o resultado estruturado produzido 
 Em 10/07/2026, o lote local foi registrado como 30 verificacoes aprovadas.
 
 Em 28/12/2026, o executor excedeu o tempo limite na etapa de testes. Embora os checks de rota/resolucao tenham registrado resultado aprovado, o processo final nao teve confirmacao formal de encerramento. Por isso, **a nova execucao deve ser considerada pendente** até haver um resultado final `passed` da suite.
+
+Em 29/12/2026, a suite final terminou com 3 testes aprovados, cobrindo as 30 combinacoes de rota/resolucao nos tres viewports. Esse resultado substitui a pendencia anterior.

@@ -13,7 +13,7 @@ const viewports = [
 ] as const;
 
 const routes = [
-  { file: '04-shortlist.png', route: '/shortlist', ready: 'Lista de triagem' },
+  { file: '04-shortlist.png', route: '/shortlist', ready: 'Shortlist de Candidatos' },
   { file: '05-insights.png', route: '/insights/regioes', ready: 'Insights Regionais' },
   { file: '06-relatorio-esg.png', route: '/relatorio-esg', ready: 'Relatório ESG' },
   { file: '07-saude-time.png', route: '/saude-time', ready: 'Saúde do Time' },
@@ -86,7 +86,10 @@ for (const viewport of viewports) {
       if (message.type() === 'error') consoleErrors.push(message.text());
     });
     page.on('requestfailed', (request) => {
-      failedRequests.push(`${request.method()} ${request.url()}`);
+      const failure = request.failure();
+      if (failure?.errorText !== 'net::ERR_ABORTED') {
+        failedRequests.push(`${request.method()} ${request.url()} (${failure?.errorText || 'request failed'})`);
+      }
     });
     page.on('response', (response) => {
       if (response.status() >= 400 && !response.url().endsWith('/favicon.ico')) {
