@@ -116,8 +116,28 @@ jobs:
         run: npx playwright install chromium --with-deps
 
       - name: Run Playwright E2E Tests
-        run: npm run test:e2e
+        run: |
+          npm run dev -- --host 127.0.0.1 > /tmp/appbit-vite.log 2>&1 &
+          VITE_PID=$!
+          trap 'kill "$VITE_PID" 2>/dev/null || true' EXIT
+
+          ready=false
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent --show-error http://127.0.0.1:5173/login >/dev/null; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+
+          if [ "$ready" != "true" ]; then
+            cat /tmp/appbit-vite.log
+            exit 1
+          fi
+
+          npm run test:e2e
         env:
+          PLAYWRIGHT_BASE_URL: http://127.0.0.1:5173
           APPBIT_TEST_EMAIL: recrutador@appbit.com.br
           APPBIT_TEST_PASSWORD: Recrutador@Bit2026!
 
