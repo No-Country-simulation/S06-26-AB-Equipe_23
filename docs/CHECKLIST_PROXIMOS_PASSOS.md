@@ -32,7 +32,8 @@ Foco: Garantir que a plataforma esteja 100% disponível para testes e demonstra�
   - [x] Publicar a branch remota `develop` a partir do commit atual de `main`.
   - [x] Criar o Blueprint `appbit-staging` no Render, vinculado a `develop` e a `render.staging.yaml`.
   - [x] Corrigir as credenciais de runtime/migracao no Render e validar backend, frontend e preflight CORS.
-  - [ ] Criar o GitHub Environment `staging` com URLs e credenciais sintéticas.
+  - [x] Validar login e E2E diretamente no staging: 3 testes e 30 verificacoes em tres viewports.
+  - [ ] Criar o GitHub Environment `staging` com URL e credenciais sinteticas e executar o workflow manual.
   - [ ] Proteger branch `main` exigindo aprovação de PR e sucesso em todos os testes do CI.
 - [ ] **1.3 Observabilidade & Alertas de Erros:**
   - [ ] Integrar **Sentry** no frontend React para captura de erros de tela em tempo real.
@@ -110,8 +111,9 @@ Foco: Diferencial competitivo, validação comercial e geração de receita.
 | **OP-13** | Obter resultado final da suíte Playwright | Fase 1 | 🟡 Média | QA / DevOps | `[x] Concluído` | 3 testes passaram em 390x844, 768x1024 e 1366x768, cobrindo 30 verificações. |
 | **OP-14** | Corrigir CORS do backend publicado | Fase 1 | 🔴 Alta | Backend / DevOps | `[x] Concluído` | Deploy validado por preflight `200` em `http://127.0.0.1:5173`. |
 | **OP-15** | Resolver vulnerabilidade JJWT | Fase 1 | 🔴 Alta | Backend | `[ ] Bloqueado` | GHSA-j78m-9g88-c867/CVE-2026-142242 continua sem versão corrigida publicada até a versão 0.13.0. |
-| **OP-16** | Confirmar ambiente e backups da Raff | Fase 1 | 🔴 Alta | DevOps / Infra | `[x] Concluído` | Raff confirmou o banco isolado de homologação e backups automáticos abrangendo os bancos da instância; validar deploy no Render permanece pendente em OP-17. |
+| **OP-16** | Confirmar ambiente e backups da Raff | Fase 1 | 🔴 Alta | DevOps / Infra | `[x] Concluído` | Raff confirmou o banco isolado de homologação e backups automáticos abrangendo os bancos da instância; deploy e healthcheck do Render validados em OP-17. |
 | **OP-17** | Validar deploy do staging no Render | Fase 1 | 🔴 Alta | DevOps / Backend | `[x] Concluído` | Deploy `e5ab780` Live; `/actuator/health` retornou `UP`, frontend respondeu e o preflight CORS para `/login` retornou HTTP 200. |
+| **OP-18** | Validar login e E2E no staging | Fase 1 | 🔴 Alta | QA / DevOps | `[x] Concluído` | Execução Playwright contra staging: 3/3 testes, 30/30 verificações, sem overflow, erros de console ou requisições falhas. O workflow do GitHub ainda depende do Environment `staging`. |
 
 | **OP-04** | Tela de Cadastro de Candidatos | Fase 2 | 🔴 Alta | Fullstack | `[x] Concluído` | Candidato cadastra perfil público com skills e recebe ID anônimo. |
 | **OP-05** | Checkbox de Termos e LGPD | Fase 2 | 🔴 Alta | Fullstack | `[x] Concluído` | Consentimento explícito e banner de Blind Screening integrados. |

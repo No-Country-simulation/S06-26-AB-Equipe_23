@@ -1,8 +1,8 @@
-# Validacao responsiva local
+# Validacao responsiva
 
-> Evidencia historica de 10/07/2026. Os registros abaixo representam as verificacoes individuais que foram capturadas naquela execucao. Uma reexecucao posterior pode ser diferente; o estado atual consolidado esta no [indice da validacao](../README.md) e no [relatorio de 28/12/2026](../../relatorio-atividades-2026-12-28.md).
+> As capturas atuais foram atualizadas pela execucao Playwright de 29/12/2026 contra o staging publicado. O historico de execucoes esta registrado abaixo; o estado consolidado tambem esta no [indice da validacao](../README.md).
 
-Execucao realizada em 2026-07-10 contra a branch `fix/mvp-hardening-completo`, com frontend Vite local e backend Spring Boot usando H2. O teste verificou overflow horizontal, erros de console, falhas de requisicao, login, logout e bloqueio de retorno a rotas protegidas.
+Execucao mais recente: frontend e backend de staging publicados, com login, logout, acesso a rotas autenticadas, overflow horizontal, erros de console e falhas de requisicao verificados em tres viewports.
 
 | Resolucao | Rota | Resultado | Overflow | Console | Evidencia | Observacao |
 |---|---|---|---|---|---|---|
@@ -43,6 +43,8 @@ O arquivo [results.json](results.json) contem o resultado estruturado produzido 
 
 Em 10/07/2026, o lote local foi registrado como 30 verificacoes aprovadas.
 
-Em 28/12/2026, o executor excedeu o tempo limite na etapa de testes. Embora os checks de rota/resolucao tenham registrado resultado aprovado, o processo final nao teve confirmacao formal de encerramento. Por isso, **a nova execucao deve ser considerada pendente** até haver um resultado final `passed` da suite.
+Em 28/12/2026, o executor excedeu o tempo limite na etapa de testes. Embora os checks de rota/resolucao tenham registrado resultado aprovado, o processo final nao teve confirmacao formal de encerramento. Essa pendencia foi resolvida pela execucao completa de 29/12/2026 descrita abaixo.
 
-Em 29/12/2026, a suite final terminou com 3 testes aprovados, cobrindo as 30 combinacoes de rota/resolucao nos tres viewports. Esse resultado substitui a pendencia anterior.
+Em 29/12/2026, a suite foi executada contra o staging publicado e terminou com 3/3 testes aprovados, cobrindo 30 combinacoes de rota/resolucao nos viewports 390x844, 768x1024 e 1366x768. O resultado estruturado registra 30 aprovados, zero reprovados, sem overflow, erros de console ou requisicoes falhas. A primeira tentativa expirou durante o cold start; a repeticao completa passou.
+
+O workflow manual do GitHub ainda esta pendente da criacao do Environment `staging` e nao deve ser confundido com esta execucao local contra os servicos publicados.

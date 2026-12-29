@@ -55,11 +55,12 @@ retornou `UP`, o frontend respondeu e o preflight CORS para `/login` retornou HT
 deploy backend Live, healthcheck, frontend e preflight CORS. Os valores secretos foram
 configurados diretamente no Render, sem serem gravados no repositorio.
 
-**Proximos passos:**
+**Proximo passo pendente:**
 
-1. Criar o GitHub Environment `staging` com `STAGING_FRONTEND_URL` e credenciais sinteticas
-   para o workflow E2E manual.
-2. Validar o fluxo de login e executar o E2E quando houver uma conta sintetica de staging.
+Criar o GitHub Environment `staging` com `STAGING_FRONTEND_URL`, `STAGING_TEST_EMAIL` e
+`STAGING_TEST_PASSWORD`, usando a conta demo sintetica ja semeada no banco de staging. Em
+seguida, executar manualmente `.github/workflows/staging-e2e.yml` na branch `develop`.
+O teste local contra staging ja passou; o workflow do GitHub ainda nao foi executado.
 
 O Render pode cobrar por recursos fora do plano gratuito; confira o plano e os custos
 antes de confirmar o Blueprint. A homologacao nao deve receber uma copia de dados
