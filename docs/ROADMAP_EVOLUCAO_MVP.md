@@ -45,7 +45,7 @@ Para que a equipe consiga prever falhas e monitorar a saúde da aplicação na n
   - **Como:** Configurar o Logback para gerar logs em formato estruturado (JSON) e direcionar a saída para ferramentas de centralização de logs (ex: Loki, ELK Stack, ou Datadog).
 - `[ ]` **Ambiente de Homologação (Staging):**
   - **O quê:** Garantir que novas funcionalidades sejam testadas na nuvem antes de irem a público.
-  - **Como:** Configurar no Render/Vercel um segundo conjunto de serviços com pipeline de deploy atrelado à branch `develop` (Staging), e manter a branch `main` exclusivamente para produção estável.
+  - **Como:** Configurar no Render/Vercel um segundo conjunto de serviços com pipeline de deploy atrelado à branch `develop`. Como o projeto utiliza um único servidor Raff, separar homologação em um schema MySQL exclusivo e usar dados sintéticos, mantendo a branch `main` como produção estável.
 
 ---
 

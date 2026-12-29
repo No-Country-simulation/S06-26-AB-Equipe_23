@@ -22,15 +22,31 @@ Este projeto ja esta preparado para deploy com o arquivo render.yaml na raiz.
 O arquivo `render.staging.yaml` define servicos separados para homologacao e acompanha
 somente a branch `develop`. Ele nao altera o blueprint de producao (`render.yaml`).
 
+Quando nao houver orcamento para provisionar um segundo servidor MySQL, use o mesmo
+servidor da Raff em um schema separado, por exemplo `appbit_homologacao`. Esta e uma
+isolamento por schema, nao por infraestrutura: a aplicacao deve usar credenciais,
+dados, variaveis e URLs exclusivos da homologacao. Os dois ambientes nao devem compartilhar
+credenciais, secrets de JWT/cifragem ou contas com dados reais.
+
+O modelo mais seguro e o seguinte:
+
+- Produção: host Raff + schema `defaultdb` ou o schema atualmente usado.
+- Homologação: mesmo host/porta Raff + schema exclusivo `appbit_homologacao`.
+- O frontend e o backend de staging possuem URLs próprias.
+- O banco de staging contém somente dados sintéticos e uma conta de teste dedicada.
+- Alteracoes destrutivas nunca são executadas contra o schema de produção.
+
 Antes de criar os servicos:
 
 1. Crie e publique a branch `develop` no GitHub. Ela ainda precisa ser criada no remoto.
-2. Crie um banco MySQL exclusivo para staging. Nunca reutilize host, schema, usuario ou
-   senha do banco de producao.
+2. Confirme que o usuario da Raff pode criar ou acessar um schema exclusivo de staging.
+   Se o plano não permitir um schema separado, mantenha apenas a homologacao local e
+   use a producao somente para smoke tests controlados.
 3. No Render, crie um Blueprint apontando para `render.staging.yaml` e confirme que os
    dois servicos estao ligados a `develop`.
 4. Configure as variaveis `DB_HOST_APPBIT`, `DB_PORT_APPBIT`, `DB_NAME_APPBIT`,
-   `DB_USER_APPBIT`, `DB_PASSWORD_APPBIT` e `DB_SSL_MODE` com os dados do banco de staging.
+   `DB_USER_APPBIT`, `DB_PASSWORD_APPBIT` e `DB_SSL_MODE` com o host da Raff e o schema
+   exclusivo de staging.
    O blueprint nao fornece defaults de conexao para impedir uso acidental do banco local
    ou de producao.
 5. Se o Render gerar URLs diferentes das declaradas no blueprint, atualize

@@ -29,5 +29,7 @@
 ## Pendencias externas
 
 - Confirmar o valor de `APP_CORS_ALLOWED_ORIGINS` no painel do Render e manter as origens da plataforma.
-- Confirmar no painel do Render se Raff corresponde a homologacao ou producao e se backups recorrentes estao habilitados.
+- Confirmar no painel do Render qual schema da Raff corresponde a producao e qual schema deve ser usado por homologacao.
+- Configurar um schema de homologacao exclusivo no servidor Raff disponivel, ou, se isso nao for permitido pelo plano, manter a homologacao em ambiente local com dados sinteticos.
+- Confirmar se backups recorrentes estao habilitados no servidor Raff e qual a retencao disponivel.
 - O alerta JJWT GHSA-j78m-9g88-c867/CVE-2026-142242 permanece aberto; o advisory informa que todas as versoes ate 0.13.0 sao afetadas e que nao existe versao corrigida publicada.
