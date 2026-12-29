@@ -45,27 +45,21 @@ O modelo mais seguro e o seguinte:
 ### Estado atual e passos restantes
 
 O Blueprint `appbit-staging` ja foi criado para a branch `develop`, sem alterar os
-servicos de producao. O primeiro deploy do backend falhou com MySQL 1045 (`Access denied`)
-para `appbit_homolog_app`. Isso indica falha de autenticacao/conexao da conta de runtime;
-nao e a falha de permissao DDL do Flyway. O usuario migrador separado trata o requisito
-de DDL assim que a conexao de runtime estiver corrigida.
+servicos de producao. A primeira tentativa falhou por autenticacao da conta runtime; em
+seguida, o Flyway foi separado e o Render precisou da variavel secreta
+`DB_MIGRATION_PASSWORD_APPBIT`, adicionada manualmente porque nao aparecia na lista de
+Environment. O deploy atual do backend esta Live no commit `e5ab780`; `/actuator/health`
+retornou `UP`, o frontend respondeu e o preflight CORS para `/login` retornou HTTP 200.
 
-1. Mantenha a branch `develop` atualizada com as alteracoes destinadas a homologacao e
-   confirme no Blueprint que os servicos continuam ligados a `develop`.
-2. Configure `DB_HOST_APPBIT`, `DB_PORT_APPBIT`, `DB_NAME_APPBIT`, `DB_USER_APPBIT`,
-   `DB_PASSWORD_APPBIT`, `DB_MIGRATION_PASSWORD_APPBIT` e `DB_SSL_MODE` no backend de
-   staging. O Blueprint define `DB_MIGRATION_USER_APPBIT=appbit_homolog_migrator`.
-   Use o banco `appbit_homolog` e a conta de runtime `appbit_homolog_app`; insira as
-   senhas de runtime e migracao diretamente nos campos secretos do Render. Nao as coloque
-   no repositorio ou no chat. Reinsira a senha de runtime a partir do gerenciador para
-   corrigir o 1045.
-3. Se o Render gerar URLs diferentes das declaradas no blueprint, atualize
-   `APP_FRONTEND_URL`, `APP_CORS_ALLOWED_ORIGINS` no backend e `VITE_API_URL` no frontend
-   com as URLs efetivas; faca novo deploy do frontend apos alterar `VITE_API_URL`.
-4. Valide `/actuator/health` e o fluxo de login. A primeira inicializacao executa Flyway
-   apenas no banco de staging.
-5. Crie o GitHub Environment `staging` com `STAGING_FRONTEND_URL` e credenciais sinteticas
+**Concluido:** branch `develop`, Blueprint, contas Raff isoladas, credenciais runtime/migracao,
+deploy backend Live, healthcheck, frontend e preflight CORS. Os valores secretos foram
+configurados diretamente no Render, sem serem gravados no repositorio.
+
+**Proximos passos:**
+
+1. Criar o GitHub Environment `staging` com `STAGING_FRONTEND_URL` e credenciais sinteticas
    para o workflow E2E manual.
+2. Validar o fluxo de login e executar o E2E quando houver uma conta sintetica de staging.
 
 O Render pode cobrar por recursos fora do plano gratuito; confira o plano e os custos
 antes de confirmar o Blueprint. A homologacao nao deve receber uma copia de dados
