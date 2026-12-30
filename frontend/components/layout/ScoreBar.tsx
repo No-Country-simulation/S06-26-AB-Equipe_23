@@ -5,7 +5,7 @@ interface ScoreBarProps {
 
 function getScoreColor(score: number): string {
   if (score >= 80) return '#639922';
-  if (score >= 60) return '#6C3FC5';
+  if (score >= 60) return 'var(--color-brand-primary)';
   return '#BA7517';
 }
 
@@ -14,11 +14,11 @@ export default function ScoreBar({ score, label = 'Score diversidade' }: ScoreBa
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8 }}>
-      <span style={{ fontSize: 10, color: '#9ca3af', width: 90, flexShrink: 0 }}>{label}</span>
+      <span style={{ fontSize: 10, color: 'var(--color-text-disabled)', width: 90, flexShrink: 0 }}>{label}</span>
       <div style={{
         flex: 1,
         height: 4,
-        background: '#e5e7eb',
+        background: 'var(--color-border)',
         borderRadius: 2,
         overflow: 'hidden',
       }}>

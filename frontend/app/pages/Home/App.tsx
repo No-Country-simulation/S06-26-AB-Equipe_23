@@ -43,7 +43,7 @@ function EmptyState({ label }: { label: string }) {
         justifyContent: 'center',
         flexDirection: 'column',
         gap: 12,
-        color: '#9ca3af',
+        color: 'var(--color-text-disabled)',
       }}
     >
       <span style={{ fontSize: 40 }}>🚧</span>

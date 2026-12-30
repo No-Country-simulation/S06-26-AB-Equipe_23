@@ -1,33 +1,33 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    shortlist.css — pages/ShortList/shortlist.css — appBiT
-   Paleta roxa (#7C3AED) alinhada ao design do app
+   Paleta compartilhada do design system do app
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* ── Tokens ─────────────────────────────────────────────────────────────── */
 :root {
-  --sl-purple: #7c3aed;
-  --sl-purple-dark: #6d28d9;
-  --sl-purple-light: #ede9fe;
-  --sl-purple-mid: #8b5cf6;
-  --sl-green: #16a34a;
-  --sl-green-dark: #166534;
-  --sl-green-light: #dcfce7;
-  --sl-amber: #d97706;
-  --sl-amber-light: #fef3c7;
-  --sl-ink: #1e1b4b;
-  --sl-muted: #6b7280;
-  --sl-border: rgba(0, 0, 0, 0.08);
-  --sl-border-s: rgba(0, 0, 0, 0.13);
-  --sl-bg: #f8f7ff;
-  --sl-white: #ffffff;
-  --sl-sand: #f3f4f6;
+  --sl-purple: var(--color-brand-primary);
+  --sl-purple-dark: var(--color-brand-hover);
+  --sl-purple-light: var(--color-brand-soft);
+  --sl-purple-mid: var(--color-brand-mid);
+  --sl-green: var(--color-success);
+  --sl-green-dark: var(--color-success-strong);
+  --sl-green-light: var(--color-success-bg);
+  --sl-amber: var(--color-warning);
+  --sl-amber-light: var(--color-warning-bg);
+  --sl-ink: var(--color-ink);
+  --sl-muted: var(--color-text-muted);
+  --sl-border: var(--color-border-subtle);
+  --sl-border-s: var(--color-border-strong);
+  --sl-bg: var(--color-bg-tinted);
+  --sl-white: var(--color-surface);
+  --sl-sand: var(--color-bg-subtle);
 
-  --font: "Inter", system-ui, sans-serif;
-  --r-sm: 6px;
-  --r-md: 10px;
-  --r-lg: 14px;
-  --r-xl: 18px;
-  --r-full: 999px;
+  --font: var(--sans);
+  --r-sm: var(--radius-sm);
+  --r-md: var(--radius-card);
+  --r-lg: var(--radius-card-lg);
+  --r-xl: var(--radius-card-xl);
+  --r-full: var(--radius-pill);
 }
 
 /* ── Reset ──────────────────────────────────────────────────────────────── */
@@ -308,7 +308,7 @@ a:hover {
 .sl-vaga-item__bar-track {
   flex: 1;
   height: 5px;
-  background: #e2e8f0;
+  background: var(--color-border-soft);
   border-radius: var(--r-full);
   overflow: hidden;
 }
@@ -343,11 +343,11 @@ a:hover {
   align-items: flex-start;
   gap: 10px;
   background: var(--sl-green-light);
-  border: 0.5px solid #4ade80;
+  border: 0.5px solid var(--color-success-border);
   border-radius: var(--r-lg);
   padding: 11px 15px;
   font-size: 13px;
-  color: #14532d;
+  color: var(--color-success-deep);
   line-height: 1.5;
 }
 .sl-notice strong {
@@ -411,7 +411,7 @@ a:hover {
   gap: 5px;
   min-height: 30px;
   padding: 5px 10px;
-  border: 1px solid #ddd6fe;
+  border: 1px solid var(--color-brand-soft-hover);
   border-radius: var(--r-md);
   background: var(--sl-purple-light);
   color: var(--sl-purple-dark);
@@ -422,7 +422,7 @@ a:hover {
 }
 
 .sl-filter-clear:hover {
-  background: #ddd6fe;
+  background: var(--color-brand-soft-hover);
 }
 
 .sl-filter-clear span {
@@ -490,7 +490,7 @@ a:hover {
   transition: background 0.15s;
 }
 .sl-btn-insights:hover {
-  background: #ddd6fe;
+  background: var(--color-brand-soft-hover);
 }
 
 /* ── Empty state ────────────────────────────────────────────────────────── */
@@ -530,7 +530,7 @@ a:hover {
 }
 .sl-card:hover {
   border-color: var(--sl-purple-mid);
-  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.08);
+  box-shadow: 0 4px 16px rgba(var(--color-brand-rgb), 0.08);
 }
 .sl-card--aprovado {
   border-color: var(--sl-green);
@@ -544,7 +544,7 @@ a:hover {
   gap: 6px;
   background: var(--sl-green-light);
   color: var(--sl-green-dark);
-  border: 1px solid #86efac;
+  border: 1px solid var(--color-success-fill-soft);
   font-size: 11px;
   font-weight: 600;
   padding: 4px 10px;
@@ -741,7 +741,7 @@ a:hover {
   background: var(--sl-green-light);
   border-radius: var(--r-md);
   margin-bottom: 12px;
-  border: 0.5px solid #4ade80;
+  border: 0.5px solid var(--color-success-border);
 }
 .sl-card__contact-item {
   display: flex;
@@ -765,7 +765,7 @@ a:hover {
   border-radius: var(--r-lg);
   border: none;
   background: var(--sl-purple);
-  color: #fff;
+  color: var(--color-surface);
   font-size: 13px;
   font-weight: 600;
   transition:
@@ -801,7 +801,7 @@ a:hover {
   transition: background 0.15s;
 }
 .sl-btn-aprovado:hover {
-  background: #bbf7d0;
+  background: var(--color-success-border-soft);
   text-decoration: none;
 }
 
@@ -811,7 +811,7 @@ a:hover {
   width: 14px;
   height: 14px;
   border: 2px solid rgba(255, 255, 255, 0.35);
-  border-top-color: #fff;
+  border-top-color: var(--color-surface);
   border-radius: 50%;
   animation: sl-spin 0.65s linear infinite;
 }
@@ -920,7 +920,7 @@ a:hover {
 .sl-pagination__btn {
   padding: 6px 14px;
   border-radius: var(--r-sm);
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--color-border-control);
   background: var(--sl-white);
   color: var(--sl-ink);
   font-size: 12px;
@@ -936,10 +936,10 @@ a:hover {
 }
 
 .sl-pagination__btn:disabled {
-  background: #f8fafc;
-  color: #94a3b8;
+  background: var(--color-bg);
+  color: var(--color-text-light);
   cursor: not-allowed;
-  border-color: #e2e8f0;
+  border-color: var(--color-border-soft);
 }
 
 .sl-pagination__page-indicator {
@@ -962,9 +962,9 @@ a:hover {
 .sl-pagination__size-select select {
   padding: 4px 8px;
   border-radius: var(--r-sm);
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--color-border-control);
   font-size: 12px;
-  background: #fff;
+  background: var(--color-surface);
   color: var(--sl-ink);
 }
 
@@ -974,20 +974,20 @@ a:hover {
 
 /* Card Reprovado */
 .sl-card--reprovado {
-  border-color: #f87171;
+  border-color: var(--color-danger-accent);
   background-color: #fffaf9;
   box-shadow: 0 4px 16px rgba(239, 68, 68, 0.08);
 }
 
 .sl-card--reprovado .sl-card__avatar {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--color-danger-bg-soft);
+  color: var(--color-danger-strong);
 }
 
 .sl-card__status-badge--reprovado {
-  background: #fee2e2;
-  color: #991b1b;
-  border-color: #fca5a5;
+  background: var(--color-danger-bg-soft);
+  color: var(--color-danger-strong);
+  border-color: var(--color-danger-border-strong);
 }
 
 /* Card Actions Container */
@@ -1009,9 +1009,9 @@ a:hover {
   gap: 6px;
   padding: 10px 14px;
   border-radius: var(--r-lg);
-  border: 1.5px solid #fca5a5;
-  background: #ffffff;
-  color: #dc2626;
+  border: 1.5px solid var(--color-danger-border-strong);
+  background: var(--color-surface);
+  color: var(--color-danger);
   font-size: 13px;
   font-weight: 600;
   transition: all 0.15s;
@@ -1019,8 +1019,8 @@ a:hover {
 }
 
 .sl-btn-reprovar:hover {
-  background: #fee2e2;
-  border-color: #f87171;
+  background: var(--color-danger-bg-soft);
+  border-color: var(--color-danger-accent);
 }
 
 .sl-btn-reprovar:active {
@@ -1040,24 +1040,24 @@ a:hover {
   width: 100%;
   padding: 9px 14px;
   border-radius: var(--r-lg);
-  border: 1.5px solid #cbd5e1;
-  background: #ffffff;
-  color: #475569;
+  border: 1.5px solid var(--color-border-control);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
   font-size: 12px;
   font-weight: 600;
   transition: all 0.15s;
 }
 
 .sl-btn-reavaliar:hover {
-  background: #f1f5f9;
-  color: #1e293b;
-  border-color: #94a3b8;
+  background: var(--color-bg-muted);
+  color: var(--color-heading-alt);
+  border-color: var(--color-text-light);
 }
 
 /* Rejeição info no card */
 .sl-card__rejeicao {
-  background: #fef2f2;
-  border: 1px solid #fee2e2;
+  background: var(--color-danger-bg);
+  border: 1px solid var(--color-danger-bg-soft);
   border-radius: var(--r-md);
   padding: 10px 12px;
   margin-top: 8px;
@@ -1067,12 +1067,12 @@ a:hover {
 .sl-card__rejeicao-motivo {
   display: block;
   font-weight: 700;
-  color: #991b1b;
+  color: var(--color-danger-strong);
   margin-bottom: 2px;
 }
 
 .sl-card__rejeicao-nota {
-  color: #7f1d1d;
+  color: var(--color-danger-deep);
   font-style: italic;
   font-size: 11.5px;
   margin-top: 4px;
@@ -1081,18 +1081,18 @@ a:hover {
 
 /* Anotação interna do recrutador no card */
 .sl-card__anotacao {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-soft);
   border-radius: var(--r-md);
   padding: 8px 12px;
   margin-top: 8px;
   font-size: 11.5px;
-  color: #475569;
+  color: var(--color-text-secondary);
 }
 
 .sl-card__anotacao-label {
   font-weight: 700;
-  color: #334155;
+  color: var(--color-text-strong);
   display: flex;
   align-items: center;
   gap: 4px;
@@ -1114,7 +1114,7 @@ a:hover {
 }
 
 .sl-modal {
-  background: #ffffff;
+  background: var(--color-surface);
   border-radius: var(--r-xl);
   max-width: 500px;
   width: 100%;
@@ -1139,7 +1139,7 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   padding: 18px 24px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--color-bg-muted);
 }
 
 .sl-modal__header--reprovar {
@@ -1153,7 +1153,7 @@ a:hover {
 .sl-modal__title {
   font-size: 17px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-ink-strong);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1163,7 +1163,7 @@ a:hover {
   background: none;
   border: none;
   font-size: 20px;
-  color: #94a3b8;
+  color: var(--color-text-light);
   padding: 4px;
   cursor: pointer;
   border-radius: var(--r-sm);
@@ -1173,8 +1173,8 @@ a:hover {
 }
 
 .sl-modal__close:hover {
-  color: #1e293b;
-  background: #f1f5f9;
+  color: var(--color-heading-alt);
+  background: var(--color-bg-muted);
 }
 
 .sl-modal__body {
@@ -1185,8 +1185,8 @@ a:hover {
 }
 
 .sl-modal__candidate-info {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-soft);
   border-radius: var(--r-md);
   padding: 12px 14px;
   display: flex;
@@ -1197,12 +1197,12 @@ a:hover {
 .sl-modal__candidate-name {
   font-size: 14px;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--color-heading-alt);
 }
 
 .sl-modal__candidate-sub {
   font-size: 12px;
-  color: #64748b;
+  color: var(--color-text-subtle);
   margin-top: 2px;
 }
 
@@ -1211,8 +1211,8 @@ a:hover {
   font-size: 14px;
   padding: 4px 8px;
   border-radius: var(--r-sm);
-  background: #ede9fe;
-  color: #5b21b6;
+  background: var(--color-brand-soft);
+  color: var(--color-brand-hover);
 }
 
 .sl-modal__field {
@@ -1224,38 +1224,38 @@ a:hover {
 .sl-modal__label {
   font-size: 13px;
   font-weight: 600;
-  color: #334155;
+  color: var(--color-text-strong);
 }
 
 .sl-modal__required {
-  color: #dc2626;
+  color: var(--color-danger);
   margin-left: 2px;
 }
 
 .sl-modal__select {
   padding: 10px 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--color-border-control);
   border-radius: var(--r-md);
   font-size: 13px;
-  background: #ffffff;
-  color: #1e293b;
+  background: var(--color-surface);
+  color: var(--color-heading-alt);
   outline: none;
   transition: border-color 0.15s;
 }
 
 .sl-modal__select:focus {
   border-color: var(--sl-purple);
-  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+  box-shadow: 0 0 0 3px rgba(var(--color-brand-rgb), 0.12);
 }
 
 .sl-modal__textarea {
   padding: 10px 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--color-border-control);
   border-radius: var(--r-md);
   font-size: 13px;
   font-family: var(--font);
-  background: #ffffff;
-  color: #1e293b;
+  background: var(--color-surface);
+  color: var(--color-heading-alt);
   outline: none;
   resize: vertical;
   min-height: 80px;
@@ -1264,13 +1264,13 @@ a:hover {
 
 .sl-modal__textarea:focus {
   border-color: var(--sl-purple);
-  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+  box-shadow: 0 0 0 3px rgba(var(--color-brand-rgb), 0.12);
 }
 
 .sl-modal__notice {
   font-size: 11.5px;
-  color: #64748b;
-  background: #f1f5f9;
+  color: var(--color-text-subtle);
+  background: var(--color-bg-muted);
   padding: 8px 12px;
   border-radius: var(--r-sm);
   line-height: 1.4;
@@ -1278,8 +1278,8 @@ a:hover {
 
 .sl-modal__footer {
   padding: 16px 24px;
-  background: #f8fafc;
-  border-top: 1px solid #f1f5f9;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-bg-muted);
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -1288,10 +1288,10 @@ a:hover {
 
 .sl-modal__btn-cancelar {
   padding: 9px 16px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--color-border-control);
   border-radius: var(--r-md);
-  background: #ffffff;
-  color: #475569;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -1299,8 +1299,8 @@ a:hover {
 }
 
 .sl-modal__btn-cancelar:hover {
-  background: #f1f5f9;
-  color: #1e293b;
+  background: var(--color-bg-muted);
+  color: var(--color-heading-alt);
 }
 
 .sl-modal__btn-confirmar-aprovar {
@@ -1311,7 +1311,7 @@ a:hover {
   border-radius: var(--r-md);
   border: none;
   background: var(--sl-purple);
-  color: #ffffff;
+  color: var(--color-surface);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -1334,8 +1334,8 @@ a:hover {
   padding: 9px 18px;
   border-radius: var(--r-md);
   border: none;
-  background: #dc2626;
-  color: #ffffff;
+  background: var(--color-danger);
+  color: var(--color-surface);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -1343,7 +1343,7 @@ a:hover {
 }
 
 .sl-modal__btn-confirmar-reprovar:hover:not(:disabled) {
-  background: #b91c1c;
+  background: var(--color-danger-hover);
 }
 
 .sl-modal__btn-confirmar-reprovar:disabled {
@@ -1369,11 +1369,11 @@ a:hover {
 }
 
 .sl-toast--sucesso {
-  background: #166534;
-  color: #ffffff;
+  background: var(--color-success-strong);
+  color: var(--color-surface);
 }
 
 .sl-toast--erro {
-  background: #991b1b;
-  color: #ffffff;
+  background: var(--color-danger-strong);
+  color: var(--color-surface);
 }

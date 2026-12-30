@@ -21,9 +21,9 @@ interface Vaga {
 }
 
 function scoreBadgeStyle(score: number): { background: string; color: string } {
-  if (score >= 90) return { background: '#DCFCE7', color: '#166534' };
-  if (score >= 75) return { background: '#EDE9FE', color: '#5B21B6' };
-  return { background: '#FEF3C7', color: '#92400E' };
+  if (score >= 90) return { background: 'var(--color-success-bg)', color: 'var(--color-success-strong)' };
+  if (score >= 75) return { background: 'var(--color-brand-soft)', color: 'var(--color-brand-hover)' };
+  return { background: 'var(--color-warning-bg)', color: 'var(--color-warning-strong)' };
 }
 
 function backendToVaga(bv: VagaBackend): Vaga {

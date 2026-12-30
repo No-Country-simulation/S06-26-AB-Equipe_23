@@ -22,7 +22,7 @@ export default function OAuth2RedirectPage() {
       alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: '#0a0b0d',
-      color: '#fff',
+      color: 'var(--color-surface)',
       fontFamily: 'Inter, sans-serif'
     }}>
       <div style={{ textAlign: 'center' }}>

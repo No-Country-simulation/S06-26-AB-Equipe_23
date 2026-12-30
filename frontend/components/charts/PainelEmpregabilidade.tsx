@@ -56,8 +56,8 @@ export default function PainelEmpregabilidade() {
       {/* Lista de vagas */}
       <div className="employment-list" style={{
         width: 360,
-        borderRight: '0.5px solid #e5e7eb',
-        background: '#fff',
+        borderRight: '0.5px solid var(--color-border)',
+        background: 'var(--color-surface)',
         display: 'flex',
         flexDirection: 'column',
         flexShrink: 0,
@@ -67,15 +67,15 @@ export default function PainelEmpregabilidade() {
         {/* Topo: Título e Botão Nova Vaga */}
         <div style={{
           padding: '14px 16px',
-          borderBottom: '0.5px solid #e5e7eb',
+          borderBottom: '0.5px solid var(--color-border)',
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          background: '#fff', zIndex: 10,
+          background: 'var(--color-surface)', zIndex: 10,
         }}>
           <div>
-            <h3 style={{ fontSize: 14, fontWeight: 600, color: '#111827', margin: 0 }}>
+            <h3 style={{ fontSize: 14, fontWeight: 600, color: 'var(--color-heading)', margin: 0 }}>
               Vagas publicadas
             </h3>
-            <span style={{ fontSize: 11, color: '#6b7280' }}>
+            <span style={{ fontSize: 11, color: 'var(--color-text-muted)' }}>
               {totalElementos} vaga{totalElementos !== 1 ? 's' : ''} no total
             </span>
           </div>
@@ -84,10 +84,10 @@ export default function PainelEmpregabilidade() {
             style={{
               display: 'flex', alignItems: 'center', gap: 6,
               padding: '7px 12px',
-              background: '#6C3FC5', color: '#fff',
+              background: 'var(--color-brand-primary)', color: 'var(--color-surface)',
               border: 'none', borderRadius: 8,
               fontSize: 12, fontWeight: 500, cursor: 'pointer',
-              boxShadow: '0 1px 2px rgba(108, 63, 197, 0.2)',
+              boxShadow: '0 1px 2px rgba(var(--color-brand-rgb), 0.2)',
             }}
           >
             + Nova vaga
@@ -97,14 +97,14 @@ export default function PainelEmpregabilidade() {
         {/* Filtros rápidos: Busca e Modalidade */}
         <div style={{
           padding: '10px 14px',
-          borderBottom: '1px solid #f1f5f9',
-          background: '#f8fafc',
+          borderBottom: '1px solid var(--color-bg-muted)',
+          background: 'var(--color-bg)',
           display: 'flex',
           flexDirection: 'column',
           gap: 8,
         }}>
           <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-            <span style={{ position: 'absolute', left: 10, fontSize: 12, color: '#94a3b8' }}>🔍</span>
+            <span style={{ position: 'absolute', left: 10, fontSize: 12, color: 'var(--color-text-light)' }}>🔍</span>
             <input
               type="text"
               placeholder="Buscar título, área ou skill..."
@@ -115,9 +115,9 @@ export default function PainelEmpregabilidade() {
                 padding: '6px 10px 6px 30px',
                 fontSize: 12,
                 borderRadius: 6,
-                border: '1px solid #cbd5e1',
+                border: '1px solid var(--color-border-control)',
                 outline: 'none',
-                background: '#fff',
+                background: 'var(--color-surface)',
               }}
             />
             {busca && (
@@ -126,7 +126,7 @@ export default function PainelEmpregabilidade() {
                 onClick={() => setBusca('')}
                 style={{
                   position: 'absolute', right: 8, border: 'none', background: 'none',
-                  color: '#94a3b8', cursor: 'pointer', fontSize: 12,
+                  color: 'var(--color-text-light)', cursor: 'pointer', fontSize: 12,
                 }}
               >
                 ✕
@@ -136,17 +136,17 @@ export default function PainelEmpregabilidade() {
 
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <span style={{ fontSize: 11, color: '#64748b', fontWeight: 500 }}>Modalidade:</span>
+              <span style={{ fontSize: 11, color: 'var(--color-text-subtle)', fontWeight: 500 }}>Modalidade:</span>
               <select
                 value={modalidadeFiltro}
                 onChange={(e) => setModalidadeFiltro(e.target.value)}
                 style={{
                   padding: '3px 8px',
                   borderRadius: 6,
-                  border: '1px solid #cbd5e1',
+                  border: '1px solid var(--color-border-control)',
                   fontSize: 11,
-                  background: '#fff',
-                  color: '#334155',
+                  background: 'var(--color-surface)',
+                  color: 'var(--color-text-strong)',
                 }}
               >
                 <option value="Todos">Todas</option>
@@ -157,17 +157,17 @@ export default function PainelEmpregabilidade() {
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-              <span style={{ fontSize: 11, color: '#64748b', fontWeight: 500 }}>Por pág:</span>
+              <span style={{ fontSize: 11, color: 'var(--color-text-subtle)', fontWeight: 500 }}>Por pág:</span>
               <select
                 value={tamanhoPagina}
                 onChange={(e) => mudarTamanhoPagina(Number(e.target.value))}
                 style={{
                   padding: '3px 6px',
                   borderRadius: 6,
-                  border: '1px solid #cbd5e1',
+                  border: '1px solid var(--color-border-control)',
                   fontSize: 11,
-                  background: '#fff',
-                  color: '#334155',
+                  background: 'var(--color-surface)',
+                  color: 'var(--color-text-strong)',
                 }}
               >
                 <option value={4}>4</option>
@@ -184,7 +184,7 @@ export default function PainelEmpregabilidade() {
           {carregando && (
             <div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
               {[1, 2, 3].map((i) => (
-                <div key={i} style={{ padding: 14, borderRadius: 8, border: '1px solid #e5e7eb', background: '#fff', display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <div key={i} style={{ padding: 14, borderRadius: 8, border: '1px solid var(--color-border)', background: 'var(--color-surface)', display: 'flex', flexDirection: 'column', gap: 8 }}>
                   <div className="skeleton" style={{ width: '70%', height: 16 }} />
                   <div className="skeleton" style={{ width: '45%', height: 12 }} />
                   <div className="skeleton" style={{ width: '30%', height: 10 }} />
@@ -194,13 +194,13 @@ export default function PainelEmpregabilidade() {
           )}
 
           {!carregando && erro && (
-            <div style={{ padding: 20, textAlign: 'center', color: '#ef4444', fontSize: 13 }}>
+            <div style={{ padding: 20, textAlign: 'center', color: 'var(--color-danger-light)', fontSize: 13 }}>
               ⚠️ {erro}
             </div>
           )}
 
           {!carregando && !erro && vagas.length === 0 && (
-            <div style={{ padding: 24, textAlign: 'center', color: '#9ca3af', fontSize: 13 }}>
+            <div style={{ padding: 24, textAlign: 'center', color: 'var(--color-text-disabled)', fontSize: 13 }}>
               {busca || modalidadeFiltro !== 'Todos'
                 ? 'Nenhuma vaga corresponde aos filtros informados.'
                 : 'Nenhuma vaga cadastrada.'}
@@ -220,8 +220,8 @@ export default function PainelEmpregabilidade() {
         {/* Barra de Paginação Visual no rodapé */}
         <div style={{
           padding: '10px 14px',
-          borderTop: '1px solid #e2e8f0',
-          background: '#ffffff',
+          borderTop: '1px solid var(--color-border-soft)',
+          background: 'var(--color-surface)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -234,9 +234,9 @@ export default function PainelEmpregabilidade() {
             style={{
               padding: '5px 10px',
               borderRadius: 6,
-              border: '1px solid #cbd5e1',
-              background: pagina <= 0 || carregando ? '#f8fafc' : '#fff',
-              color: pagina <= 0 || carregando ? '#94a3b8' : '#334155',
+              border: '1px solid var(--color-border-control)',
+              background: pagina <= 0 || carregando ? 'var(--color-bg)' : 'var(--color-surface)',
+              color: pagina <= 0 || carregando ? 'var(--color-text-light)' : 'var(--color-text-strong)',
               cursor: pagina <= 0 || carregando ? 'not-allowed' : 'pointer',
               fontWeight: 500,
               fontSize: 11,
@@ -245,7 +245,7 @@ export default function PainelEmpregabilidade() {
             ‹ Anterior
           </button>
 
-          <span style={{ color: '#475569', fontWeight: 600, fontSize: 11 }}>
+          <span style={{ color: 'var(--color-text-secondary)', fontWeight: 600, fontSize: 11 }}>
             Pág. {pagina + 1} de {totalPaginas}
           </span>
 
@@ -256,9 +256,9 @@ export default function PainelEmpregabilidade() {
             style={{
               padding: '5px 10px',
               borderRadius: 6,
-              border: '1px solid #cbd5e1',
-              background: pagina >= totalPaginas - 1 || carregando ? '#f8fafc' : '#fff',
-              color: pagina >= totalPaginas - 1 || carregando ? '#94a3b8' : '#334155',
+              border: '1px solid var(--color-border-control)',
+              background: pagina >= totalPaginas - 1 || carregando ? 'var(--color-bg)' : 'var(--color-surface)',
+              color: pagina >= totalPaginas - 1 || carregando ? 'var(--color-text-light)' : 'var(--color-text-strong)',
               cursor: pagina >= totalPaginas - 1 || carregando ? 'not-allowed' : 'pointer',
               fontWeight: 500,
               fontSize: 11,
@@ -275,7 +275,7 @@ export default function PainelEmpregabilidade() {
         overflowY: 'auto',
         padding: 24,
         height: '100%',
-        background: '#f9fafb',
+        background: 'var(--color-bg-canvas)',
       }}>
         {vagaSelecionada ? (
           <VagaDetalhe
@@ -287,7 +287,7 @@ export default function PainelEmpregabilidade() {
           <div style={{
             display: 'flex', flexDirection: 'column',
             alignItems: 'center', justifyContent: 'center',
-            height: '100%', color: '#9ca3af', gap: 12,
+            height: '100%', color: 'var(--color-text-disabled)', gap: 12,
           }}>
             <span style={{ fontSize: 40 }}>💼</span>
             <p style={{ fontSize: 13 }}>Selecione uma vaga para ver os detalhes</p>

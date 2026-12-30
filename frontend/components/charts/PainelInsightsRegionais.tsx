@@ -11,11 +11,11 @@ declare global {
 }
 
 const tecnologiaCores: Record<RegiaoInsight['tecnologia_predominante_regiao'], string> = {
-  '3G': '#F59E0B',
+  '3G': 'var(--color-warning-accent)',
   '4G': '#2563EB',
-  '5G': '#16A34A',
-  OUTROS: '#7C3AED',
-  SEM_DADO: '#6B7280',
+  '5G': 'var(--color-success)',
+  OUTROS: 'var(--color-brand-primary)',
+  SEM_DADO: 'var(--color-text-muted)',
 };
 
 function formatNumber(value: number) {
@@ -28,9 +28,9 @@ function formatarPeriodoPico(value: string) {
 
 function Card({ label, value }: { label: string; value: string | number }) {
   return (
-    <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 14 }}>
-      <div style={{ color: '#6b7280', fontSize: 12, marginBottom: 8 }}>{label}</div>
-      <div style={{ color: '#111827', fontSize: 22, fontWeight: 700 }}>{value}</div>
+    <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: 8, padding: 14 }}>
+      <div style={{ color: 'var(--color-text-muted)', fontSize: 12, marginBottom: 8 }}>{label}</div>
+      <div style={{ color: 'var(--color-heading)', fontSize: 22, fontWeight: 700 }}>{value}</div>
     </div>
   );
 }
@@ -152,12 +152,12 @@ export default function PainelInsightsRegionais() {
     filtradas.forEach((regiao) => {
       if (regiao.lat_media && regiao.lon_media) {
         const radius = Math.max(7, Math.min(18, regiao.qtd_antenas * 1.2));
-        const color = tecnologiaCores[regiao.tecnologia_predominante_regiao] || '#7C3AED';
+        const color = tecnologiaCores[regiao.tecnologia_predominante_regiao] || 'var(--color-brand-primary)';
 
         const circle = window.L.circleMarker([regiao.lat_media, regiao.lon_media], {
           radius: radius,
           fillColor: color,
-          color: '#111827',
+          color: 'var(--color-heading)',
           weight: 1,
           opacity: 0.8,
           fillOpacity: 0.65
@@ -165,15 +165,15 @@ export default function PainelInsightsRegionais() {
 
         const popupContent = `
           <div style="font-family: sans-serif; font-size: 12px; line-height: 1.4; min-width: 150px;">
-            <strong style="font-size: 13px; color: #111827; display: block; margin-bottom: 4px;">
+            <strong style="font-size: 13px; color: var(--color-heading); display: block; margin-bottom: 4px;">
               ${formatarClusterMvp(regiao.cluster)}
             </strong>
             <b>Município:</b> ${formatarTextoMvp(regiao.municipio)}<br/>
             <b>Tecnologia:</b> 
-            <span style="background: ${color}; color: #fff; padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size: 10px; display: inline-block; margin-top: 2px;">
+            <span style="background: ${color}; color: var(--color-surface); padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size: 10px; display: inline-block; margin-top: 2px;">
               ${regiao.tecnologia_predominante_regiao}
             </span><br/>
-            <div style="margin-top: 6px; border-top: 1px solid #e5e7eb; padding-top: 4px;">
+            <div style="margin-top: 6px; border-top: 1px solid var(--color-border); padding-top: 4px;">
               <b>Antenas:</b> ${formatNumber(regiao.qtd_antenas)}<br/>
               <b>Sessões:</b> ${formatNumber(regiao.total_sessoes)}
             </div>
@@ -195,14 +195,14 @@ export default function PainelInsightsRegionais() {
 
 
   return (
-    <div className="responsive-panel" style={{ flex: 1, overflowY: 'auto', background: '#f8fafc', padding: 24 }}>
+    <div className="responsive-panel" style={{ flex: 1, overflowY: 'auto', background: 'var(--color-bg)', padding: 24 }}>
       <div style={{ marginBottom: 18, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
         <div>
-          <h1 style={{ fontSize: 24, margin: 0, color: '#111827' }}>Insights Regionais</h1>
-          <p style={{ color: '#6b7280', fontSize: 13, margin: '6px 0 0' }}>
+          <h1 style={{ fontSize: 24, margin: 0, color: 'var(--color-heading)' }}>Insights Regionais</h1>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: 13, margin: '6px 0 0' }}>
             Antenas da Anatel e sessões 3G, 4G e 5G observadas no dataset Vísent.
           </p>
-          {erro && <p style={{ color: '#b91c1c', fontSize: 13 }}>{erro}</p>}
+          {erro && <p style={{ color: 'var(--color-danger-hover)', fontSize: 13 }}>{erro}</p>}
         </div>
 
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
@@ -215,7 +215,7 @@ export default function PainelInsightsRegionais() {
               gap: 6,
               padding: '8px 14px',
               background: '#4F46E5',
-              color: '#fff',
+              color: 'var(--color-surface)',
               border: 'none',
               borderRadius: 8,
               fontSize: 13,
@@ -235,7 +235,7 @@ export default function PainelInsightsRegionais() {
               gap: 6,
               padding: '8px 14px',
               background: '#059669',
-              color: '#fff',
+              color: 'var(--color-surface)',
               border: 'none',
               borderRadius: 8,
               fontSize: 13,
@@ -259,26 +259,26 @@ export default function PainelInsightsRegionais() {
       </div>
 
       {alertas.length > 0 && (
-        <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginBottom: 16 }}>
-          <h3 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 12px', color: '#111827', display: 'flex', alignItems: 'center', gap: 6 }}>
+        <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: 8, padding: 16, marginBottom: 16 }}>
+          <h3 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 12px', color: 'var(--color-heading)', display: 'flex', alignItems: 'center', gap: 6 }}>
             🌱 Alertas e Sugestões ESG (Inclusão Digital & Humana)
           </h3>
           <div style={{ display: 'grid', gap: 10 }}>
             {alertas.map((alerta, index) => {
               let bgColor = '#f0fdf4';
-              let borderColor = '#bbf7d0';
-              let textColor = '#166534';
+              let borderColor = 'var(--color-success-border-soft)';
+              let textColor = 'var(--color-success-strong)';
               let icon = 'ℹ️';
 
               if (alerta.gravidade === 'DANGER') {
-                bgColor = '#fef2f2';
-                borderColor = '#fca5a5';
-                textColor = '#991b1b';
+                bgColor = 'var(--color-danger-bg)';
+                borderColor = 'var(--color-danger-border-strong)';
+                textColor = 'var(--color-danger-strong)';
                 icon = '🚨';
               } else if (alerta.gravidade === 'WARNING') {
                 bgColor = '#fffbeb';
                 borderColor = '#fde68a';
-                textColor = '#92400e';
+                textColor = 'var(--color-warning-strong)';
                 icon = '⚠️';
               } else if (alerta.gravidade === 'INFO') {
                 bgColor = '#f0f9ff';
@@ -301,11 +301,11 @@ export default function PainelInsightsRegionais() {
                     <strong style={{ color: textColor, fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}>
                       {icon} {alerta.titulo}
                     </strong>
-                    <span style={{ fontSize: 11, background: '#fff', border: `1px solid ${borderColor}`, borderRadius: 4, padding: '2px 6px', color: textColor, fontWeight: 600 }}>
+                    <span style={{ fontSize: 11, background: 'var(--color-surface)', border: `1px solid ${borderColor}`, borderRadius: 4, padding: '2px 6px', color: textColor, fontWeight: 600 }}>
                       {alerta.regiao}
                     </span>
                   </div>
-                  <p style={{ margin: '4px 0', fontSize: 12, color: '#374151', lineHeight: 1.4 }}>
+                  <p style={{ margin: '4px 0', fontSize: 12, color: 'var(--color-text-strong-alt)', lineHeight: 1.4 }}>
                     {alerta.descricao}
                   </p>
                   <div style={{ fontSize: 11, color: textColor, fontWeight: 500, marginTop: 4, paddingLeft: 6, borderLeft: `2px solid ${borderColor}` }}>
@@ -319,63 +319,63 @@ export default function PainelInsightsRegionais() {
       )}
 
       <div className="insights-layout" style={{ display: 'grid', gridTemplateColumns: '220px 1fr', gap: 16 }}>
-        <aside style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 14, height: 'fit-content' }}>
+        <aside style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: 8, padding: 14, height: 'fit-content' }}>
           <h3 style={{ fontSize: 14, margin: '0 0 12px' }}>Filtros</h3>
           <Filter label="Município" value={municipio} onChange={setMunicipio} options={municipios} />
           <Filter label="Tecnologia predominante" value={tecnologia} onChange={setTecnologia} options={tecnologias} />
           <label style={{ display: 'block', fontSize: 12, fontWeight: 600, margin: '10px 0 4px' }}>Cluster</label>
           <input value={cluster} onChange={(event) => setCluster(event.target.value)} placeholder="Nome do cluster" style={{ width: '100%', boxSizing: 'border-box', padding: 8, border: '1px solid #d1d5db', borderRadius: 8 }} />
-          <button type="button" onClick={() => { setMunicipio(''); setTecnologia(''); setCluster(''); }} style={{ marginTop: 12, width: '100%', padding: 9, border: 'none', borderRadius: 8, background: '#6C3FC5', color: '#fff', cursor: 'pointer' }}>
+          <button type="button" onClick={() => { setMunicipio(''); setTecnologia(''); setCluster(''); }} style={{ marginTop: 12, width: '100%', padding: 9, border: 'none', borderRadius: 8, background: 'var(--color-brand-primary)', color: 'var(--color-surface)', cursor: 'pointer' }}>
             Limpar filtros
           </button>
         </aside>
 
         <section className="insights-content-grid" style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: 16 }}>
-          <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16 }}>
+          <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: 8, padding: 16 }}>
             <h3 style={{ fontSize: 14, margin: '0 0 12px' }}>Distribuição Geográfica das Regiões</h3>
-            <div id="map-leaflet" style={{ width: '100%', height: 360, borderRadius: 8, border: '1px solid #e5e7eb', zIndex: 1 }} />
-            <p style={{ color: '#6b7280', fontSize: 11, marginTop: 8 }}>
+            <div id="map-leaflet" style={{ width: '100%', height: 360, borderRadius: 8, border: '1px solid var(--color-border)', zIndex: 1 }} />
+            <p style={{ color: 'var(--color-text-muted)', fontSize: 11, marginTop: 8 }}>
               Cor = tecnologia predominante. O mapa exibe marcadores interativos do OpenStreetMap com zoom e detalhes ao clicar.
             </p>
           </div>
 
-          <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16 }}>
+          <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: 8, padding: 16 }}>
             <h3 style={{ fontSize: 14, margin: '0 0 12px' }}>Top Regiões por Sessões</h3>
             {topRegioes.map((regiao) => (
               <div key={`${regiao.municipio}-${regiao.cluster}`} style={{ marginBottom: 10 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 12 }}><span>{formatarClusterMvp(regiao.cluster)}</span><strong>{formatNumber(regiao.total_sessoes)}</strong></div>
-                <div style={{ height: 8, background: '#ede9fe', borderRadius: 999, marginTop: 4 }}><div style={{ width: `${Math.max(8, (regiao.total_sessoes / maxSessoes) * 100)}%`, height: 8, background: '#6C3FC5', borderRadius: 999 }} /></div>
+                <div style={{ height: 8, background: 'var(--color-brand-soft)', borderRadius: 999, marginTop: 4 }}><div style={{ width: `${Math.max(8, (regiao.total_sessoes / maxSessoes) * 100)}%`, height: 8, background: 'var(--color-brand-primary)', borderRadius: 999 }} /></div>
               </div>
             ))}
           </div>
 
-          <div style={{ gridColumn: '1 / -1', background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16 }}>
+          <div style={{ gridColumn: '1 / -1', background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: 8, padding: 16 }}>
             <h3 style={{ fontSize: 14, margin: '0 0 12px' }}>Dados Observados por Região</h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12 }}>
               {filtradas.map((regiao) => (
                 <article
                   key={`${regiao.municipio}-${regiao.cluster}`}
                   style={{
-                    border: '1px solid #e5e7eb',
+                    border: '1px solid var(--color-border)',
                     borderRadius: 10,
                     padding: 14,
-                    background: '#f9fafb',
+                    background: 'var(--color-bg-canvas)',
                     display: 'grid',
                     gap: 10,
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'flex-start' }}>
                     <div>
-                      <h4 style={{ margin: '0 0 4px', color: '#111827', fontSize: 13 }}>
+                      <h4 style={{ margin: '0 0 4px', color: 'var(--color-heading)', fontSize: 13 }}>
                         {formatarTextoMvp(regiao.municipio)}
                       </h4>
-                      <p style={{ margin: 0, color: '#6b7280', fontSize: 12, lineHeight: 1.35 }}>
+                      <p style={{ margin: 0, color: 'var(--color-text-muted)', fontSize: 12, lineHeight: 1.35 }}>
                         {formatarClusterMvp(regiao.cluster)}
                       </p>
                     </div>
                     <span style={{
                       background: tecnologiaCores[regiao.tecnologia_predominante_regiao],
-                      color: '#fff',
+                      color: 'var(--color-surface)',
                       borderRadius: 999,
                       padding: '4px 8px',
                       fontSize: 11,
@@ -401,7 +401,7 @@ export default function PainelInsightsRegionais() {
                 </article>
               ))}
             </div>
-            <p style={{ color: '#6b7280', fontSize: 11 }}>*Soma de observações agregadas no tensor; não representa população única.</p>
+            <p style={{ color: 'var(--color-text-muted)', fontSize: 11 }}>*Soma de observações agregadas no tensor; não representa população única.</p>
           </div>
         </section>
       </div>
@@ -411,9 +411,9 @@ export default function PainelInsightsRegionais() {
 
 function MiniMetric({ label, value }: { label: string; value: string | number }) {
   return (
-    <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: '8px 10px' }}>
-      <div style={{ color: '#6b7280', fontSize: 10, fontWeight: 700, textTransform: 'uppercase', marginBottom: 3 }}>{label}</div>
-      <div style={{ color: '#111827', fontSize: 12, fontWeight: 700, lineHeight: 1.25 }}>{value}</div>
+    <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: 8, padding: '8px 10px' }}>
+      <div style={{ color: 'var(--color-text-muted)', fontSize: 10, fontWeight: 700, textTransform: 'uppercase', marginBottom: 3 }}>{label}</div>
+      <div style={{ color: 'var(--color-heading)', fontSize: 12, fontWeight: 700, lineHeight: 1.25 }}>{value}</div>
     </div>
   );
 }

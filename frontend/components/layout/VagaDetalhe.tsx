@@ -20,8 +20,8 @@ function getFiltrosAtivos(vaga: Vaga): string[] {
 }
 
 const cardStyle: CSSProperties = {
-  background: '#fff',
-  border: '0.5px solid #e5e7eb',
+  background: 'var(--color-surface)',
+  border: '0.5px solid var(--color-border)',
   borderRadius: 12,
   padding: '24px',
   marginBottom: 16,
@@ -29,14 +29,14 @@ const cardStyle: CSSProperties = {
 
 const dividerStyle: CSSProperties = {
   height: '0.5px',
-  background: '#e5e7eb',
+  background: 'var(--color-border)',
   margin: '20px 0',
 };
 
 const sectionLabelStyle: CSSProperties = {
   fontSize: 13,
   fontWeight: 500,
-  color: '#6b7280',
+  color: 'var(--color-text-muted)',
   marginBottom: 10,
 };
 
@@ -50,7 +50,7 @@ export default function VagaDetalhe({ vaga, onEditar, onExcluir }: VagaDetalhePr
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
           <div>
             <h2 style={{ fontSize: 20, fontWeight: 500, marginBottom: 6 }}>{vaga.titulo}</h2>
-            <p style={{ fontSize: 15, color: '#6C3FC5', marginBottom: 4 }}>🏢 Sua empresa</p>
+            <p style={{ fontSize: 15, color: 'var(--color-brand-primary)', marginBottom: 4 }}>🏢 Sua empresa</p>
           </div>
 
           <div style={{ display: 'flex', gap: 8 }}>
@@ -61,8 +61,8 @@ export default function VagaDetalhe({ vaga, onEditar, onExcluir }: VagaDetalhePr
                 style={{
                   display: 'flex', alignItems: 'center', gap: 6,
                   padding: '8px 14px',
-                  background: '#fff', color: '#6C3FC5',
-                  border: '1px solid #6C3FC5', borderRadius: 8,
+                  background: 'var(--color-surface)', color: 'var(--color-brand-primary)',
+                  border: '1px solid var(--color-brand-primary)', borderRadius: 8,
                   fontSize: 12, fontWeight: 500, cursor: 'pointer',
                 }}
               >
@@ -76,8 +76,8 @@ export default function VagaDetalhe({ vaga, onEditar, onExcluir }: VagaDetalhePr
                 style={{
                   display: 'flex', alignItems: 'center', gap: 6,
                   padding: '8px 14px',
-                  background: '#fef2f2', color: '#ef4444',
-                  border: '1px solid #fca5a5', borderRadius: 8,
+                  background: 'var(--color-danger-bg)', color: 'var(--color-danger-light)',
+                  border: '1px solid var(--color-danger-border-strong)', borderRadius: 8,
                   fontSize: 12, fontWeight: 500, cursor: 'pointer',
                 }}
               >
@@ -87,7 +87,7 @@ export default function VagaDetalhe({ vaga, onEditar, onExcluir }: VagaDetalhePr
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', fontSize: 13, color: '#6b7280', marginBottom: 16, marginTop: 8 }}>
+        <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', fontSize: 13, color: 'var(--color-text-muted)', marginBottom: 16, marginTop: 8 }}>
           <span>📍 {vaga.modalidade}</span>
           <span>🗺 {vaga.regiao}</span>
           <span>📈 {vaga.nivel}</span>
@@ -109,7 +109,7 @@ export default function VagaDetalhe({ vaga, onEditar, onExcluir }: VagaDetalhePr
             style={{
               display: 'flex', alignItems: 'center', gap: 8,
               padding: '10px 20px',
-              background: '#6C3FC5', color: '#fff',
+              background: 'var(--color-brand-primary)', color: 'var(--color-surface)',
               border: 'none', borderRadius: 99,
               fontSize: 13, fontWeight: 500, cursor: 'pointer',
             }}
@@ -122,8 +122,8 @@ export default function VagaDetalhe({ vaga, onEditar, onExcluir }: VagaDetalhePr
             style={{
               display: 'flex', alignItems: 'center', gap: 8,
               padding: '10px 20px',
-              background: '#fff', color: '#6C3FC5',
-              border: '1px solid #6C3FC5', borderRadius: 99,
+              background: 'var(--color-surface)', color: 'var(--color-brand-primary)',
+              border: '1px solid var(--color-brand-primary)', borderRadius: 99,
               fontSize: 13, fontWeight: 500, cursor: 'pointer',
             }}
           >
@@ -134,7 +134,7 @@ export default function VagaDetalhe({ vaga, onEditar, onExcluir }: VagaDetalhePr
         <div style={dividerStyle} />
 
         <p style={sectionLabelStyle}>Sobre a vaga</p>
-        <p style={{ fontSize: 13, color: '#4b5563', lineHeight: 1.6, marginBottom: 16 }}>
+        <p style={{ fontSize: 13, color: 'var(--color-text)', lineHeight: 1.6, marginBottom: 16 }}>
           {vaga.descricao}
         </p>
 
@@ -143,11 +143,11 @@ export default function VagaDetalhe({ vaga, onEditar, onExcluir }: VagaDetalhePr
           {vaga.skills.map((skill) => (
             <span key={skill} style={{
               padding: '4px 10px',
-              background: '#f3f4f6',
-              border: '0.5px solid #e5e7eb',
+              background: 'var(--color-bg-subtle)',
+              border: '0.5px solid var(--color-border)',
               borderRadius: 8,
               fontSize: 12,
-              color: '#374151',
+              color: 'var(--color-text-strong-alt)',
             }}>
               {skill}
             </span>
@@ -159,15 +159,15 @@ export default function VagaDetalhe({ vaga, onEditar, onExcluir }: VagaDetalhePr
         <p style={sectionLabelStyle}>Metas de diversidade desta vaga</p>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 16 }}>
           {[
-            { label: 'Score mínimo exigido', value: `${vaga.scoreMinDiversidade}%`, color: '#6C3FC5' },
+            { label: 'Score mínimo exigido', value: `${vaga.scoreMinDiversidade}%`, color: 'var(--color-brand-primary)' },
             { label: 'Score médio shortlist', value: `${vaga.esgMatch}%`, color: '#3B6D11' },
             { label: 'Filtros ativos', value: String(filtros.length), color: '#111' },
             { label: 'Candidatos analisados', value: '—', color: '#111' },
           ].map((m) => (
             <div key={m.label} style={{
-              background: '#f9fafb', borderRadius: 8, padding: 12,
+              background: 'var(--color-bg-canvas)', borderRadius: 8, padding: 12,
             }}>
-              <p style={{ fontSize: 11, color: '#9ca3af', marginBottom: 4 }}>{m.label}</p>
+              <p style={{ fontSize: 11, color: 'var(--color-text-disabled)', marginBottom: 4 }}>{m.label}</p>
               <p style={{ fontSize: 18, fontWeight: 500, color: m.color }}>{m.value}</p>
             </div>
           ))}
@@ -175,12 +175,12 @@ export default function VagaDetalhe({ vaga, onEditar, onExcluir }: VagaDetalhePr
 
         {vaga.filtrosDiversidade.antivies && (
           <div style={{
-            background: '#EEE9FC',
+            background: 'var(--color-brand-soft)',
             border: '0.5px solid #AFA9EC',
             borderRadius: 8,
             padding: '12px 14px',
           }}>
-            <p style={{ fontSize: 12, fontWeight: 500, color: '#534AB7', marginBottom: 8 }}>
+            <p style={{ fontSize: 12, fontWeight: 500, color: 'var(--color-brand-hover)', marginBottom: 8 }}>
               🛡 Como o filtro anti-viés funciona nesta vaga
             </p>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 5 }}>

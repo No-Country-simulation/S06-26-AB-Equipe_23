@@ -4,7 +4,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #f8f7ff;
+  background: var(--color-bg-tinted);
 }
 
 /* ── Header ─────────────────────────────────────────────────────────────── */
@@ -14,7 +14,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 18px 28px 14px;
-  background: #ffffff;
+  background: var(--color-surface);
   border-bottom: 0.5px solid rgba(0, 0, 0, 0.08);
   flex-shrink: 0;
   flex-wrap: wrap;
@@ -23,12 +23,12 @@
 .ir-header__titulo {
   font-size: 16px;
   font-weight: 600;
-  color: #1e1b4b;
+  color: var(--color-ink);
 }
 
 .ir-header__sub {
   font-size: 12px;
-  color: #6b7280;
+  color: var(--color-text-muted);
   margin-top: 2px;
 }
 
@@ -44,12 +44,12 @@
   padding: 6px 10px;
   border-radius: 8px;
   border: 0.5px solid rgba(0, 0, 0, 0.14);
-  background: #ffffff;
-  color: #1e1b4b;
+  background: var(--color-surface);
+  color: var(--color-ink);
   cursor: pointer;
   outline: none;
 }
-.ir-select:focus { border-color: #7c3aed }
+.ir-select:focus { border-color: var(--color-brand-primary) }
 
 /* ── Body scroll ────────────────────────────────────────────────────────── */
 .ir-body {
@@ -63,19 +63,19 @@
 
 /* ── Estados: loading / erro / vazio ──────────────────────────────────────── */
 .ir-estado {
-  background: #ffffff;
+  background: var(--color-surface);
   border: 0.5px solid rgba(0, 0, 0, 0.08);
   border-radius: 12px;
   padding: 18px;
   font-size: 13px;
-  color: #6b7280;
+  color: var(--color-text-muted);
   text-align: center;
 }
 
 .ir-estado--erro {
-  color: #b91c1c;
+  color: var(--color-danger-hover);
   border-color: rgba(220, 38, 38, 0.25);
-  background: #fef2f2;
+  background: var(--color-danger-bg);
 }
 
 /* ── KPIs ───────────────────────────────────────────────────────────────── */
@@ -89,7 +89,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  background: #ffffff;
+  background: var(--color-surface);
   border: 0.5px solid rgba(0, 0, 0, 0.08);
   border-radius: 12px;
   padding: 14px 16px;
@@ -99,13 +99,13 @@
 .ir-kpi__valor {
   font-size: 22px;
   font-weight: 700;
-  color: #5b21b6;
+  color: var(--color-brand-hover);
   line-height: 1.2;
 }
 
 .ir-kpi__label {
   font-size: 11px;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 /* ── Content: lista + detalhe ──────────────────────────────────────────── */
@@ -131,7 +131,7 @@
   gap: 10px;
   width: 100%;
   text-align: left;
-  background: #ffffff;
+  background: var(--color-surface);
   border: 0.5px solid rgba(0, 0, 0, 0.08);
   border-radius: 14px;
   padding: 14px 16px;
@@ -139,12 +139,12 @@
   transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
 }
 .ir-regiao-card:hover {
-  border-color: #8b5cf6;
-  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.08);
+  border-color: var(--color-brand-mid);
+  box-shadow: 0 4px 16px rgba(var(--color-brand-rgb), 0.08);
 }
 .ir-regiao-card--ativa {
-  background: #ede9fe;
-  border-color: #7c3aed;
+  background: var(--color-brand-soft);
+  border-color: var(--color-brand-primary);
 }
 
 .ir-regiao-card__top {
@@ -157,12 +157,12 @@
 .ir-regiao-card__nome {
   font-size: 14px;
   font-weight: 600;
-  color: #1e1b4b;
+  color: var(--color-ink);
 }
 
 .ir-regiao-card__estado {
   font-size: 12px;
-  color: #6b7280;
+  color: var(--color-text-muted);
   margin-top: 2px;
 }
 
@@ -176,13 +176,13 @@
 .ir-regiao-card__talentos-num {
   font-size: 18px;
   font-weight: 700;
-  color: #7c3aed;
+  color: var(--color-brand-primary);
   line-height: 1;
 }
 
 .ir-regiao-card__talentos-label {
   font-size: 10px;
-  color: #9ca3af;
+  color: var(--color-text-disabled);
 }
 
 /* Barras de cobertura */
@@ -195,7 +195,7 @@
 .ir-bar-label {
   font-size: 11px;
   font-weight: 600;
-  color: #6b7280;
+  color: var(--color-text-muted);
   width: 18px;
   flex-shrink: 0;
 }
@@ -203,7 +203,7 @@
 .ir-bar-track {
   flex: 1;
   height: 6px;
-  background: #f3f4f6;
+  background: var(--color-bg-subtle);
   border-radius: 999px;
   overflow: hidden;
   min-width: 0;
@@ -234,7 +234,7 @@
 
 /* ── Detalhe da região ──────────────────────────────────────────────────── */
 .ir-detalhe {
-  background: #ffffff;
+  background: var(--color-surface);
   border: 0.5px solid rgba(0, 0, 0, 0.08);
   border-radius: 14px;
   padding: 20px;
@@ -245,12 +245,12 @@
 .ir-detalhe__titulo {
   font-size: 17px;
   font-weight: 700;
-  color: #1e1b4b;
+  color: var(--color-ink);
 }
 
 .ir-detalhe__estado {
   font-size: 12px;
-  color: #6b7280;
+  color: var(--color-text-muted);
   margin-top: 2px;
   margin-bottom: 16px;
 }
@@ -265,7 +265,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  background: #f8f7ff;
+  background: var(--color-bg-tinted);
   border-radius: 10px;
   padding: 10px 12px;
 }
@@ -273,12 +273,12 @@
 .ir-detalhe__stat-val {
   font-size: 18px;
   font-weight: 700;
-  color: #1e1b4b;
+  color: var(--color-ink);
 }
 
 .ir-detalhe__stat-lbl {
   font-size: 11px;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .ir-detalhe__divider {
@@ -292,7 +292,7 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #6b7280;
+  color: var(--color-text-muted);
   margin-bottom: 8px;
 }
 
@@ -305,8 +305,8 @@
 .ir-detalhe__badge {
   padding: 3px 10px;
   border-radius: 999px;
-  background: #ede9fe;
-  color: #5b21b6;
+  background: var(--color-brand-soft);
+  color: var(--color-brand-hover);
   font-size: 11px;
   font-weight: 500;
 }
@@ -316,13 +316,13 @@
   line-height: 1.5;
   padding: 12px 14px;
   border-radius: 10px;
-  background: #f8f7ff;
+  background: var(--color-bg-tinted);
   border: 0.5px solid rgba(0, 0, 0, 0.08);
 }
-.ir-detalhe__rec--boa   { background: #dcfce7; color: #166534; border-color: #4ade80 }
+.ir-detalhe__rec--boa   { background: var(--color-success-bg); color: var(--color-success-strong); border-color: var(--color-success-border) }
 .ir-detalhe__rec--média,
-.ir-detalhe__rec--media { background: #fef3c7; color: #92400e; border-color: #fbbf24 }
-.ir-detalhe__rec--baixa { background: #fee2e2; color: #991b1b; border-color: #f87171 }
+.ir-detalhe__rec--media { background: var(--color-warning-bg); color: var(--color-warning-strong); border-color: var(--color-warning-border) }
+.ir-detalhe__rec--baixa { background: var(--color-danger-bg-soft); color: var(--color-danger-strong); border-color: var(--color-danger-accent) }
 
 /* Empty state */
 .ir-detalhe__empty {
@@ -333,7 +333,7 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  color: #9ca3af;
+  color: var(--color-text-disabled);
   text-align: center;
   padding: 20px;
 }

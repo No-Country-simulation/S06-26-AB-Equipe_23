@@ -492,7 +492,7 @@ export default function CadastroCandidato() {
                 <div className="portal-skills-container">
                   <div className="portal-skill-tags-selected">
                     {skills.length === 0 ? (
-                      <span style={{ fontSize: 13, color: '#9CA3AF' }}>
+                      <span style={{ fontSize: 13, color: 'var(--color-text-disabled)' }}>
                         Nenhuma competência selecionada. Clique nas sugestões abaixo ou digite uma nova.
                       </span>
                     ) : (
@@ -523,7 +523,7 @@ export default function CadastroCandidato() {
                   </div>
 
                   <div>
-                    <span style={{ fontSize: 12, fontWeight: 600, color: '#6B7280', display: 'block', marginBottom: 6 }}>
+                    <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--color-text-muted)', display: 'block', marginBottom: 6 }}>
                       Sugestões mais buscadas:
                     </span>
                     <div className="portal-quick-skills">
@@ -551,7 +551,7 @@ export default function CadastroCandidato() {
                 <h3 className="portal-section-title">
                   <span className="section-num">4</span>
                   Diversidade & Ações Afirmativas ESG{' '}
-                  <span style={{ fontSize: 12, fontWeight: 400, color: '#6B7280' }}>(Opcional)</span>
+                  <span style={{ fontSize: 12, fontWeight: 400, color: 'var(--color-text-muted)' }}>(Opcional)</span>
                 </h3>
 
                 <div className="portal-field">
@@ -570,7 +570,7 @@ export default function CadastroCandidato() {
                       </option>
                     ))}
                   </select>
-                  <p style={{ margin: '4px 0 0 0', fontSize: 12, color: '#64748B' }}>
+                  <p style={{ margin: '4px 0 0 0', fontSize: 12, color: 'var(--color-text-subtle)' }}>
                     Esta autodeclaração é utilizada estritamente para impulsionar sua candidatura
                     em vagas afirmativas com metas ESG.
                   </p>

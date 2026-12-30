@@ -1,7 +1,7 @@
 .appbit-sidebar {
   width: 230px;
-  background: #ffffff;
-  border-right: 1px solid #e5e7eb;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
   padding: 16px 12px;
   display: flex;
   flex-direction: column;
@@ -14,7 +14,7 @@
 
 .appbit-sidebar__section-title {
   font-size: 10px;
-  color: #94a3b8;
+  color: var(--color-text-light);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -30,7 +30,7 @@
   border-radius: 8px;
   font-size: 13px;
   font-weight: 500;
-  color: #4b5563;
+  color: var(--color-text);
   background: transparent;
   border: none;
   cursor: pointer;
@@ -41,23 +41,23 @@
 }
 
 .appbit-sidebar__btn:hover {
-  background: #f8fafc;
-  color: #111827;
+  background: var(--color-bg);
+  color: var(--color-heading);
 }
 
 .appbit-sidebar__btn:focus-visible {
-  box-shadow: 0 0 0 2px #c084fc;
+  box-shadow: 0 0 0 2px var(--color-brand-focus-ring);
 }
 
 .appbit-sidebar__btn--active {
-  background: #EEE9FC;
-  color: #6C3FC5;
+  background: var(--color-brand-soft);
+  color: var(--color-brand-primary);
   font-weight: 600;
 }
 
 .appbit-sidebar__btn--active:hover {
-  background: #e7e0f9;
-  color: #5b21b6;
+  background: var(--color-brand-soft-hover);
+  color: var(--color-brand-hover);
 }
 
 .appbit-sidebar__icon {

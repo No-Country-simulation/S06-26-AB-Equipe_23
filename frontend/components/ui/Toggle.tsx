@@ -12,12 +12,12 @@ export default function Toggle({ label, description, value, onChange }: TogglePr
       alignItems: 'center',
       justifyContent: 'space-between',
       padding: '10px 12px',
-      border: '0.5px solid #e5e7eb',
+      border: '0.5px solid var(--color-border)',
       borderRadius: 8,
     }}>
       <div>
         <p style={{ fontSize: 13, fontWeight: 500, color: '#111', marginBottom: 2 }}>{label}</p>
-        <p style={{ fontSize: 11, color: '#9ca3af' }}>{description}</p>
+        <p style={{ fontSize: 11, color: 'var(--color-text-disabled)' }}>{description}</p>
       </div>
       <button
         onClick={() => onChange(!value)}
@@ -29,7 +29,7 @@ export default function Toggle({ label, description, value, onChange }: TogglePr
           borderRadius: 99,
           border: 'none',
           cursor: 'pointer',
-          background: value ? '#6C3FC5' : '#d1d5db',
+          background: value ? 'var(--color-brand-primary)' : '#d1d5db',
           position: 'relative',
           flexShrink: 0,
           transition: 'background 0.2s',
@@ -39,7 +39,7 @@ export default function Toggle({ label, description, value, onChange }: TogglePr
           display: 'block',
           width: 14, height: 14,
           borderRadius: '50%',
-          background: '#fff',
+          background: 'var(--color-surface)',
           position: 'absolute',
           top: 3,
           left: value ? 19 : 3,

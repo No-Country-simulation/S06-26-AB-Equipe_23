@@ -38,10 +38,10 @@ interface HistoricoItem {
 
 function progressColor(atual: number, meta: number): string {
   const pct = atual / meta;
-  if (pct >= 1)    return '#16a34a';
-  if (pct >= 0.65) return '#7c3aed';
-  if (pct >= 0.4)  return '#d97706';
-  return '#dc2626';
+  if (pct >= 1)    return 'var(--color-success)';
+  if (pct >= 0.65) return 'var(--color-brand-primary)';
+  if (pct >= 0.4)  return 'var(--color-warning)';
+  return 'var(--color-danger)';
 }
 
 function progressLabel(atual: number, meta: number): string {

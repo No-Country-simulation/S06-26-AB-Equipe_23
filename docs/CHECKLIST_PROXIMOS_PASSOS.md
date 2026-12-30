@@ -36,9 +36,9 @@ Foco: Garantir que a plataforma esteja 100% disponível para testes e demonstra�
   - [ ] Criar o GitHub Environment `staging` com URL e credenciais sinteticas e executar o workflow manual.
   - [ ] Proteger branch `main` exigindo aprovação de PR e sucesso em todos os testes do CI.
 - [ ] **1.3 Observabilidade & Alertas de Erros:**
-  - [ ] Integrar **Sentry** no frontend React para captura de erros de tela em tempo real.
-  - [ ] Integrar **Sentry** no Spring Boot para rastreamento de exceções e stack traces não tratados.
-  - [x] Preparar SDKs opcionais, sanitização de dados pessoais e variáveis de staging; pendente criar projetos/DSNs e validar eventos no Render.
+  - [x] Integrar **Sentry** no frontend React para captura de erros de tela em tempo real.
+  - [x] Integrar **Sentry** no Spring Boot para rastreamento de exceções e stack traces não tratados.
+  - [x] Validar eventos sintéticos nos dois projetos de staging; o painel confirma detalhes redigidos.
 - [x] **1.4 Testes End-to-End (E2E) no CI:**
   - [x] Adicionar execução do Playwright ([responsive.spec.ts](file:///c:/Repositorio/S06-26-AB-Equipe_23/e2e/responsive.spec.ts)) como job obrigatório no GitHub Actions ([full-mvp-ci.yml](file:///c:/Repositorio/S06-26-AB-Equipe_23/.github/workflows/full-mvp-ci.yml)).
 
@@ -108,7 +108,7 @@ Foco: Diferencial competitivo, validação comercial e geração de receita.
 | ID | Item | Fase | Prioridade | Responsável | Status | Critério de Aceite (DoD) |
 |---|---|---|---|---|---|---|
 | **OP-01** | Ajustar Ping / Keep-Alive de 14 min | Fase 1 | 🔴 Alta | DevOps | `[x] Concluído` | Workflow atualizado a cada 14 min para backend e frontend web. |
-| **OP-02** | Configurar Sentry no Front e Back | Fase 1 | 🔴 Alta | Fullstack | `[ ] Pendente` | SDKs e sanitização preparados; falta cadastrar DSNs do staging e validar alertas com stack trace. |
+| **OP-02** | Configurar Sentry no Front e Back | Fase 1 | 🔴 Alta | Fullstack | `[x] Concluído` | Eventos sintéticos recebidos nos projetos `appbit-frontend` e `appbit-backend`; detalhes das exceções aparecem redigidos. |
 | **OP-03** | Implementar execução Playwright no CI | Fase 1 | 🟡 Média | QA / DevOps | `[x] Concluído` | Workflow `full-mvp-ci.yml` executa frontend, backend, Data/BI e E2E; a execução #127 terminou com sucesso. |
 | **OP-13** | Obter resultado final da suíte Playwright | Fase 1 | 🟡 Média | QA / DevOps | `[x] Concluído` | 3 testes passaram em 390x844, 768x1024 e 1366x768, cobrindo 30 verificações. |
 | **OP-14** | Corrigir CORS do backend publicado | Fase 1 | 🔴 Alta | Backend / DevOps | `[x] Concluído` | Deploy validado por preflight `200` em `http://127.0.0.1:5173`. |

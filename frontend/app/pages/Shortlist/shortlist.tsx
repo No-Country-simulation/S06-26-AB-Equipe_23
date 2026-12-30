@@ -47,12 +47,12 @@ const VAGA_OFICIAL = {
 };
 
 const BADGE_COLORS: Record<string, { bg: string; color: string }> = {
-  Mulher: { bg: '#F3EFFE', color: '#6D28D9' },
-  'Mulher negra em tecnologia': { bg: '#EDE9FE', color: '#5B21B6' },
-  'Pessoa com deficiencia': { bg: '#FEF3C7', color: '#92400E' },
-  'Primeira geracao no ensino superior': { bg: '#DCFCE7', color: '#166534' },
+  Mulher: { bg: '#F3EFFE', color: 'var(--color-brand-hover)' },
+  'Mulher negra em tecnologia': { bg: 'var(--color-brand-soft)', color: 'var(--color-brand-hover)' },
+  'Pessoa com deficiencia': { bg: 'var(--color-warning-bg)', color: 'var(--color-warning-strong)' },
+  'Primeira geracao no ensino superior': { bg: 'var(--color-success-bg)', color: 'var(--color-success-strong)' },
   'Talento de baixa renda': { bg: '#FCE7F3', color: '#9D174D' },
-  'Talento de regiao com menor acesso': { bg: '#FEF3C7', color: '#92400E' },
+  'Talento de regiao com menor acesso': { bg: 'var(--color-warning-bg)', color: 'var(--color-warning-strong)' },
   'Perfil junior em formacao tecnica': { bg: '#E0F2FE', color: '#0369A1' },
   'Mulher em transicao de carreira para tecnologia': { bg: '#FCE7F3', color: '#9D174D' },
 };
@@ -67,9 +67,9 @@ const MOTIVOS_REPROVACAO: Record<string, string> = {
 };
 
 function scoreStyle(s: number) {
-  if (s >= 90) return { bg: '#DCFCE7', color: '#166534', ring: '#4ADE80' };
-  if (s >= 80) return { bg: '#EDE9FE', color: '#5B21B6', ring: '#8B5CF6' };
-  return { bg: '#FEF3C7', color: '#92400E', ring: '#F59E0B' };
+  if (s >= 90) return { bg: 'var(--color-success-bg)', color: 'var(--color-success-strong)', ring: 'var(--color-success-border)' };
+  if (s >= 80) return { bg: 'var(--color-brand-soft)', color: 'var(--color-brand-hover)', ring: 'var(--color-brand-mid)' };
+  return { bg: 'var(--color-warning-bg)', color: 'var(--color-warning-strong)', ring: 'var(--color-warning-accent)' };
 }
 
 function getCandidateSkills(candidate: CandidatoMatch) {
@@ -888,7 +888,7 @@ export default function ShortList() {
 
             {carregando && (
               <div className="sl-empty">
-                <span className="sl-spinner" style={{ width: 32, height: 32, borderColor: '#7c3aed', borderTopColor: 'transparent' }} />
+                <span className="sl-spinner" style={{ width: 32, height: 32, borderColor: 'var(--color-brand-primary)', borderTopColor: 'transparent' }} />
                 <p>Carregando candidatos da shortlist...</p>
               </div>
             )}
@@ -906,7 +906,7 @@ export default function ShortList() {
               <div className="sl-empty">
                 <div style={{ fontSize: 36, marginBottom: 8 }}>👥</div>
                 <h3>Nenhum candidato encontrado</h3>
-                <p style={{ maxWidth: 420, margin: '6px auto 14px', color: '#64748b', fontSize: 13 }}>
+                <p style={{ maxWidth: 420, margin: '6px auto 14px', color: 'var(--color-text-subtle)', fontSize: 13 }}>
                   {temFiltroAtivo
                     ? 'Nenhum perfil corresponde aos filtros aplicados. Tente ajustar os parâmetros.'
                     : 'Nenhum candidato localizado no banco para os critérios desta vaga.'}
@@ -917,7 +917,7 @@ export default function ShortList() {
                     onClick={limparFiltros}
                     style={{
                       background: 'var(--sl-purple)',
-                      color: '#fff',
+                      color: 'var(--color-surface)',
                       border: 'none',
                       padding: '8px 16px',
                       borderRadius: 6,
@@ -943,7 +943,7 @@ export default function ShortList() {
                     const skills = getCandidateSkills(candidate);
                     const rawBadge = candidate.badge_diversidade;
                     const hasValidBadge = Boolean(rawBadge && rawBadge !== 'Sem badge informada' && rawBadge !== 'Nenhum');
-                    const badgeStyle = hasValidBadge ? BADGE_COLORS[rawBadge as string] ?? { bg: '#EDE9FE', color: '#5B21B6' } : null;
+                    const badgeStyle = hasValidBadge ? BADGE_COLORS[rawBadge as string] ?? { bg: 'var(--color-brand-soft)', color: 'var(--color-brand-hover)' } : null;
                     const badgeLabel = hasValidBadge ? formatarTextoMvp(rawBadge as string) : '';
                     const regiao = formatarTextoMvp(candidate.regiao);
                     const nivel = formatarNivelMvp(candidate.nivel);
@@ -1014,10 +1014,10 @@ export default function ShortList() {
                           <div
                             className="sl-card__section"
                             style={{
-                              background: '#f8fafc',
+                              background: 'var(--color-bg)',
                               padding: 8,
                               borderRadius: 6,
-                              border: '1px solid #e2e8f0',
+                              border: '1px solid var(--color-border-soft)',
                               marginTop: 8,
                             }}
                           >
@@ -1027,7 +1027,7 @@ export default function ShortList() {
                             >
                               🤖 Justificativa da IA
                             </p>
-                            <p style={{ margin: 0, fontSize: 11, color: '#475569', lineHeight: 1.35 }}>
+                            <p style={{ margin: 0, fontSize: 11, color: 'var(--color-text-secondary)', lineHeight: 1.35 }}>
                               {candidate.justificativa_ai}
                             </p>
                           </div>
@@ -1207,7 +1207,7 @@ export default function ShortList() {
           <div className="sl-modal" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
             <div className="sl-modal__header sl-modal__header--aprovar">
               <h3 className="sl-modal__title">
-                <span style={{ color: '#16a34a' }}>✓</span> Aprovar Candidato para Entrevista
+                <span style={{ color: 'var(--color-success)' }}>✓</span> Aprovar Candidato para Entrevista
               </h3>
               <button type="button" className="sl-modal__close" onClick={fecharModalAprovar}>
                 ✕
@@ -1277,7 +1277,7 @@ export default function ShortList() {
         <div className="sl-modal-overlay" onClick={fecharModalReprovar}>
           <div className="sl-modal" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
             <div className="sl-modal__header sl-modal__header--reprovar">
-              <h3 className="sl-modal__title" style={{ color: '#991b1b' }}>
+              <h3 className="sl-modal__title" style={{ color: 'var(--color-danger-strong)' }}>
                 <span>✕</span> Registrar Reprovação de Candidato
               </h3>
               <button type="button" className="sl-modal__close" onClick={fecharModalReprovar}>
@@ -1293,7 +1293,7 @@ export default function ShortList() {
                     {candidatoModalReprovar.cargo_alvo} • {candidatoModalReprovar.regiao}
                   </div>
                 </div>
-                <div className="sl-modal__candidate-score" style={{ background: '#fee2e2', color: '#991b1b' }}>
+                <div className="sl-modal__candidate-score" style={{ background: 'var(--color-danger-bg-soft)', color: 'var(--color-danger-strong)' }}>
                   {candidatoModalReprovar.score_match}% Match
                 </div>
               </div>

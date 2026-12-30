@@ -26,9 +26,9 @@ export default function VagaCard({ vaga, selected, onClick }: VagaCardProps) {
       onClick={onClick}
       style={{
         padding: '14px 16px',
-        borderBottom: '0.5px solid #e5e7eb',
-        borderLeft: selected ? '2px solid #6C3FC5' : '2px solid transparent',
-        background: selected ? '#EEE9FC' : '#fff',
+        borderBottom: '0.5px solid var(--color-border)',
+        borderLeft: selected ? '2px solid var(--color-brand-primary)' : '2px solid transparent',
+        background: selected ? 'var(--color-brand-soft)' : 'var(--color-surface)',
         cursor: 'pointer',
         transition: 'background 0.15s',
       }}
@@ -36,8 +36,8 @@ export default function VagaCard({ vaga, selected, onClick }: VagaCardProps) {
       <p style={{ fontSize: 13, fontWeight: 500, color: '#111', marginBottom: 4 }}>
         {vaga.titulo}
       </p>
-      <p style={{ fontSize: 12, color: '#6C3FC5', marginBottom: 4 }}>{vaga.area}</p>
-      <p style={{ fontSize: 11, color: '#9ca3af', marginBottom: 8 }}>
+      <p style={{ fontSize: 12, color: 'var(--color-brand-primary)', marginBottom: 4 }}>{vaga.area}</p>
+      <p style={{ fontSize: 11, color: 'var(--color-text-disabled)', marginBottom: 8 }}>
         📍 {vaga.modalidade} · {vaga.regiao}
       </p>
 

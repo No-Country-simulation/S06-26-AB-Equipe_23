@@ -9,10 +9,10 @@ interface BadgeProps {
 }
 
 const VARIANT_STYLES: Record<BadgeVariant, React.CSSProperties> = {
-  diversidade: { background: '#EEE9FC', color: '#534AB7' },
+  diversidade: { background: 'var(--color-brand-soft)', color: 'var(--color-brand-hover)' },
   esg:         { background: '#EAF3DE', color: '#3B6D11' },
-  nivel:       { background: '#f3f4f6', color: '#4b5563' },
-  antivies:    { background: '#EEE9FC', color: '#534AB7' },
+  nivel:       { background: 'var(--color-bg-subtle)', color: 'var(--color-text)' },
+  antivies:    { background: 'var(--color-brand-soft)', color: 'var(--color-brand-hover)' },
 };
 
 export default function Badge({ label, variant, size = 'sm' }: BadgeProps) {

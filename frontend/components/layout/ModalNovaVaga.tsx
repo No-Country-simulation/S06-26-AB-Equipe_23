@@ -19,7 +19,7 @@ const INPUT_STYLE: CSSProperties = {
   fontSize: 13,
   fontFamily: 'inherit',
   color: '#111',
-  background: '#fff',
+  background: 'var(--color-surface)',
   outline: 'none',
 };
 
@@ -27,7 +27,7 @@ const LABEL_STYLE: CSSProperties = {
   display: 'block',
   fontSize: 12,
   fontWeight: 500,
-  color: '#6b7280',
+  color: 'var(--color-text-muted)',
   marginBottom: 6,
 };
 
@@ -78,9 +78,9 @@ export default function ModalNovaVaga({ onClose, onPublicar, vagaInicial }: Moda
       <div
         onClick={(e) => e.stopPropagation()}
         style={{
-          background: '#fff',
+          background: 'var(--color-surface)',
           borderRadius: 12,
-          border: '0.5px solid #e5e7eb',
+          border: '0.5px solid var(--color-border)',
           width: '100%',
           maxWidth: 560,
         }}
@@ -88,18 +88,18 @@ export default function ModalNovaVaga({ onClose, onPublicar, vagaInicial }: Moda
         {/* Header */}
         <div style={{
           padding: '20px 24px 16px',
-          borderBottom: '0.5px solid #e5e7eb',
+          borderBottom: '0.5px solid var(--color-border)',
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         }}>
           <div>
             <h2 style={{ fontSize: 16, fontWeight: 500, margin: 0 }}>
               {isEdicao ? 'Editar vaga' : 'Publicar nova vaga'}
             </h2>
-            <small style={{ color: '#64748b' }}>
+            <small style={{ color: 'var(--color-text-subtle)' }}>
               {isEdicao ? 'Alterações serão salvas no banco de dados.' : 'Vaga será salva no banco de dados.'}
             </small>
           </div>
-          <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 20, color: '#6b7280', lineHeight: 1 }}>✕</button>
+          <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 20, color: 'var(--color-text-muted)', lineHeight: 1 }}>✕</button>
         </div>
 
         {/* Body */}
@@ -168,10 +168,10 @@ export default function ModalNovaVaga({ onClose, onPublicar, vagaInicial }: Moda
             />
           </div>
 
-          <hr style={{ height: '0.5px', background: '#e5e7eb', border: 'none', margin: '16px 0' }} />
+          <hr style={{ height: '0.5px', background: 'var(--color-border)', border: 'none', margin: '16px 0' }} />
 
           <p style={{ fontSize: 13, fontWeight: 500, marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span style={{ color: '#6C3FC5' }}>🛡</span> Filtros de diversidade e inclusão
+            <span style={{ color: 'var(--color-brand-primary)' }}>🛡</span> Filtros de diversidade e inclusão
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 16 }}>
@@ -209,8 +209,8 @@ export default function ModalNovaVaga({ onClose, onPublicar, vagaInicial }: Moda
 
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-              <span style={{ fontSize: 12, color: '#6b7280' }}>Score mínimo de diversidade</span>
-              <span style={{ fontSize: 12, fontWeight: 500, color: '#6C3FC5' }}>{scoreMin}%</span>
+              <span style={{ fontSize: 12, color: 'var(--color-text-muted)' }}>Score mínimo de diversidade</span>
+              <span style={{ fontSize: 12, fontWeight: 500, color: 'var(--color-brand-primary)' }}>{scoreMin}%</span>
             </div>
             <input
               type="range" min={0} max={100} step={5}
@@ -224,20 +224,20 @@ export default function ModalNovaVaga({ onClose, onPublicar, vagaInicial }: Moda
         {/* Footer */}
         <div style={{
           padding: '16px 24px',
-          borderTop: '0.5px solid #e5e7eb',
+          borderTop: '0.5px solid var(--color-border)',
           display: 'flex', gap: 10, justifyContent: 'flex-end',
         }}>
           <button onClick={onClose} style={{
             padding: '8px 16px',
             border: '0.5px solid #d1d5db',
             borderRadius: 8, background: 'transparent',
-            fontSize: 13, cursor: 'pointer', color: '#6b7280',
+            fontSize: 13, cursor: 'pointer', color: 'var(--color-text-muted)',
           }}>
             Cancelar
           </button>
           <button onClick={handlePublicar} style={{
             padding: '8px 20px',
-            background: '#6C3FC5', color: '#fff',
+            background: 'var(--color-brand-primary)', color: 'var(--color-surface)',
             border: 'none', borderRadius: 8,
             fontSize: 13, fontWeight: 500, cursor: 'pointer',
           }}>

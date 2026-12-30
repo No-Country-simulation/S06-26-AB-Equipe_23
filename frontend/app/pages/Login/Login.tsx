@@ -257,8 +257,23 @@ export default function LoginPage() {
       {/* LADO ESQUERDO: Título fixado e descrição */}
       <div className="bannerSection">
         <div className="bannerContent">
+          <span className="bannerEyebrow">appBiT Jobs · Recrutamento inclusivo</span>
           <h1 className="bannerTitle">Plataforma de Vagas ESG</h1>
           <p className="bannerSubtitle">Conectando talentos a empresas comprometidas com a diversidade, inclusão e metas sustentáveis.</p>
+          <ul className="loginBenefits">
+            <li>
+              <span className="benefitCheck" aria-hidden="true">✓</span>
+              <span><strong>Mais equidade na seleção</strong><small>Triagem cega para reduzir vieses no início do processo.</small></span>
+            </li>
+            <li>
+              <span className="benefitCheck" aria-hidden="true">✓</span>
+              <span><strong>Decisões orientadas por dados</strong><small>Insights regionais e indicadores ESG para apoiar suas escolhas.</small></span>
+            </li>
+            <li>
+              <span className="benefitCheck" aria-hidden="true">✓</span>
+              <span><strong>Conexões com propósito</strong><small>Oportunidades que aproximam talentos e empresas inclusivas.</small></span>
+            </li>
+          </ul>
         </div>
       </div>
 
@@ -355,8 +370,8 @@ export default function LoginPage() {
                 </button>
               </p>
 
-              <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid #E5E7EB', textAlign: 'center' }}>
-                <span style={{ fontSize: 13, color: '#6B7280' }}>É profissional ou candidato?</span>
+              <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--color-border)', textAlign: 'center' }}>
+                <span style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>É profissional ou candidato?</span>
                 <Link
                   to="/candidato/cadastro"
                   style={{
@@ -364,13 +379,13 @@ export default function LoginPage() {
                     marginTop: 6,
                     fontSize: 13,
                     fontWeight: 700,
-                    color: '#6C3FC5',
+                    color: 'var(--color-brand-primary)',
                     textDecoration: 'none',
                   }}
                 >
                   ✨ Acesse o Portal do Candidato e cadastre seu perfil →
                 </Link>
-                <p style={{ margin: '10px 0 0', fontSize: 13, color: '#6B7280' }}>
+                <p style={{ margin: '10px 0 0', fontSize: 13, color: 'var(--color-text-muted)' }}>
                   Já tem uma conta de candidato? Entre com seu e-mail e senha acima para gerenciar seu perfil.
                 </p>
               </div>

@@ -36,9 +36,9 @@ type FiltroUF = 'Todos' | 'SP' | 'RJ' | 'DF';
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 function coberturaStyle(v: number): { color: string; label: string; bg: string } {
-  if (v >= 60) return { color: '#166534', label: 'Boa',   bg: '#dcfce7' };
-  if (v >= 35) return { color: '#92400e', label: 'Média', bg: '#fef3c7' };
-  return             { color: '#991b1b', label: 'Baixa',  bg: '#fee2e2' };
+  if (v >= 60) return { color: 'var(--color-success-strong)', label: 'Boa',   bg: 'var(--color-success-bg)' };
+  if (v >= 35) return { color: 'var(--color-warning-strong)', label: 'Média', bg: 'var(--color-warning-bg)' };
+  return             { color: 'var(--color-danger-strong)', label: 'Baixa',  bg: 'var(--color-danger-bg-soft)' };
 }
 
 // ── Component ─────────────────────────────────────────────────────────────────
@@ -193,10 +193,10 @@ export default function PainelInsightsRegionais() {
                       <div className="ir-bar-row">
                         <span className="ir-bar-label">4G</span>
                         <div className="ir-bar-track">
-                          <div className="ir-bar-fill" style={{ width: `${r.cobertura4g}%`, background: '#7c3aed' }} />
+                          <div className="ir-bar-fill" style={{ width: `${r.cobertura4g}%`, background: 'var(--color-brand-primary)' }} />
                         </div>
-                        <span className="ir-bar-pct" style={{ color: '#7c3aed' }}>{r.cobertura4g}%</span>
-                        <span className="ir-bar-badge" style={{ background: '#ede9fe', color: '#5b21b6' }}>
+                        <span className="ir-bar-pct" style={{ color: 'var(--color-brand-primary)' }}>{r.cobertura4g}%</span>
+                        <span className="ir-bar-badge" style={{ background: 'var(--color-brand-soft)', color: 'var(--color-brand-hover)' }}>
                           {coberturaStyle(r.cobertura4g).label}
                         </span>
                       </div>
@@ -228,7 +228,7 @@ export default function PainelInsightsRegionais() {
                         <span className="ir-detalhe__stat-lbl">Cobertura 5G</span>
                       </div>
                       <div className="ir-detalhe__stat">
-                        <span className="ir-detalhe__stat-val" style={{ color: '#7c3aed' }}>
+                        <span className="ir-detalhe__stat-val" style={{ color: 'var(--color-brand-primary)' }}>
                           {regiaoAtiva.cobertura4g}%
                         </span>
                         <span className="ir-detalhe__stat-lbl">Cobertura 4G</span>

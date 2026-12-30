@@ -1,14 +1,90 @@
 :root {
-  --text: #4b5563;
-  --text-h: #111827;
-  --bg: #f8fafc;
-  --border: #e5e7eb;
-  --code-bg: #f3f4f6;
-  --accent: #6C3FC5;
-  --accent-light: #EEE9FC;
-  --accent-border: rgba(108, 63, 197, 0.4);
+  --color-brand-primary: #6c3fc5;
+  --color-brand-hover: #5b21b6;
+  --color-brand-accent: #7c3aed;
+  --color-brand-mid: #8b5cf6;
+  --color-brand-soft: #eee9fc;
+  --color-brand-soft-hover: #ddd6fe;
+  --color-brand-soft-border: #c4b5fd;
+  --color-brand-rgb: 108, 63, 197;
+  --color-brand-wash: #f5f3ff;
+  --color-brand-wash-strong: #faf5ff;
+  --color-brand-text-strong: #581c87;
+  --color-brand-text-soft: #6b21a8;
+  --color-brand-focus: #a78bfa;
+  --color-brand-focus-ring: #c084fc;
+
+  --color-heading: #111827;
+  --color-heading-alt: #1e293b;
+  --color-ink: #1e1b4b;
+  --color-ink-strong: #0f172a;
+  --color-text: #4b5563;
+  --color-text-secondary: #475569;
+  --color-text-strong: #334155;
+  --color-text-strong-alt: #374151;
+  --color-text-muted: #6b7280;
+  --color-text-subtle: #64748b;
+  --color-text-light: #94a3b8;
+  --color-text-disabled: #9ca3af;
+
+  --color-surface: #ffffff;
+  --color-bg: #f8fafc;
+  --color-bg-tinted: #f8f7ff;
+  --color-bg-muted: #f1f5f9;
+  --color-bg-subtle: #f3f4f6;
+  --color-bg-canvas: #f9fafb;
+  --color-border: #e5e7eb;
+  --color-border-soft: #e2e8f0;
+  --color-border-control: #cbd5e1;
+  --color-border-subtle: rgba(0, 0, 0, 0.08);
+  --color-border-strong: rgba(0, 0, 0, 0.14);
+
+  --color-success: #16a34a;
+  --color-success-strong: #166534;
+  --color-success-deep: #14532d;
+  --color-success-bg: #dcfce7;
+  --color-success-border: #4ade80;
+  --color-success-border-soft: #bbf7d0;
+  --color-success-fill-soft: #86efac;
+  --color-warning: #d97706;
+  --color-warning-strong: #92400e;
+  --color-warning-bg: #fef3c7;
+  --color-warning-border: #fbbf24;
+  --color-warning-accent: #f59e0b;
+  --color-danger: #dc2626;
+  --color-danger-strong: #991b1b;
+  --color-danger-deep: #7f1d1d;
+  --color-danger-hover: #b91c1c;
+  --color-danger-bg: #fef2f2;
+  --color-danger-bg-soft: #fee2e2;
+  --color-danger-border: #fecaca;
+  --color-danger-border-strong: #fca5a5;
+  --color-danger-accent: #f87171;
+  --color-danger-light: #ef4444;
+
+  --text: var(--color-text);
+  --text-h: var(--color-heading);
+  --bg: var(--color-bg);
+  --border: var(--color-border);
+  --code-bg: var(--color-bg-subtle);
+  --accent: var(--color-brand-primary);
+  --accent-light: var(--color-brand-soft);
+  --accent-bg: var(--color-brand-soft);
+  --accent-border: rgba(var(--color-brand-rgb), 0.4);
+  --social-bg: var(--color-surface);
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow: var(--shadow-md);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-card: 10px;
+  --radius-lg: 12px;
+  --radius-card-lg: 14px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-card-xl: 18px;
+  --radius-pill: 999px;
 
   --sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --heading: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -152,7 +228,7 @@ code {
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background: linear-gradient(90deg, var(--color-bg-muted) 25%, var(--color-border-soft) 50%, var(--color-bg-muted) 75%);
   background-size: 200% 100%;
   animation: appbit-shimmer 1.5s infinite;
   border-radius: 6px;
