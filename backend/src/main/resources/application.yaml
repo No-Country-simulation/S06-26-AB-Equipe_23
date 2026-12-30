@@ -76,3 +76,22 @@ management:
   health:
     redis:
       enabled: false
+
+sentry:
+  dsn: ${SENTRY_DSN:}
+  environment: ${SENTRY_ENVIRONMENT:local}
+  traces-sample-rate: 0.0
+  max-request-body-size: none
+  data-collection:
+    user-info: false
+    cookies:
+      mode: off
+    http-headers:
+      request:
+        mode: off
+      response:
+        mode: off
+    http-bodies: []
+    url-query-params:
+      mode: off
+    file-paths: false

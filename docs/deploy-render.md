@@ -118,6 +118,34 @@ somente depois de configurar o proxy de forma confiavel.
 
 - VITE_API_URL: URL publica do backend
 
+## Sentry e Redis no staging
+
+O codigo de Sentry fica inativo quando nao ha DSN configurado. No Render, configure:
+
+- Backend: `SENTRY_DSN` (projeto Spring Boot) e `SENTRY_ENVIRONMENT=staging`.
+- Frontend: `VITE_SENTRY_DSN` (projeto React) e `VITE_SENTRY_ENVIRONMENT=staging`.
+
+Crie projetos separados para React e Spring Boot no plano Developer gratuito do Sentry.
+Na consulta de 30/12/2026, esse plano informa um usuario e 5 mil eventos de erro por mes;
+nao habilite cobranca por uso ou upgrade sem aprovar custos e monitore a quota.
+O SDK envia somente eventos de erro: usuarios, requests, breadcrumbs, headers, cookies,
+corpos e query strings sao removidos; mensagens de excecao sao redigidas, mantendo tipo
+e stack trace. A chave `VITE_SENTRY_DSN` e publica no bundle do frontend; a DSN do backend
+deve ser mantida nas variaveis do Render, nunca no repositorio. Source maps nao estao
+configurados; os stack traces do frontend podem aparecer minificados ate essa etapa.
+
+Para o Redis, crie um banco Upstash no plano Free e configure `SPRING_DATA_REDIS_URL`
+somente no backend de staging, usando a URL TLS do painel Upstash. Nao adicione cartao
+nem faca upgrade sem aprovar custos. Na consulta de 30/12/2026, o plano Free informa
+250 MB, 500 mil comandos e 10 GB de banda por mes; confira os limites atuais antes de
+criar o banco.
+
+O backend ja seleciona `RedisCacheManager` quando `spring.data.redis.url` esta definido,
+com TTL padrao de 10 minutos; sem a URL, usa cache local. `EsgInsightService` ja aplica
+`@Cacheable("esgInsights")`. A variavel `SPRING_DATA_REDIS_URL` ativa o Redis no staging.
+Validar no ambiente publicado antes de considerar a tarefa concluida. A producao nao foi
+alterada.
+
 ## Login com Google
 
 Para habilitar o login Google, configure `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET`

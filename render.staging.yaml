@@ -35,6 +35,12 @@ services:
         value: https://appbit-staging-frontend.onrender.com
       - key: APP_CORS_ALLOWED_ORIGINS
         value: https://appbit-staging-frontend.onrender.com
+      - key: SENTRY_DSN
+        sync: false
+      - key: SENTRY_ENVIRONMENT
+        value: staging
+      - key: SPRING_DATA_REDIS_URL
+        sync: false
 
   - type: web
     runtime: static
@@ -47,6 +53,10 @@ services:
     envVars:
       - key: VITE_API_URL
         value: https://appbit-staging-backend.onrender.com
+      - key: VITE_SENTRY_DSN
+        sync: false
+      - key: VITE_SENTRY_ENVIRONMENT
+        value: staging
     routes:
       - type: rewrite
         source: /*
