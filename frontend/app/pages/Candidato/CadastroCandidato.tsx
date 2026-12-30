@@ -1,4 +1,4 @@
-import { useState, useEffect, type FormEvent } from 'react';
+import { useState, useEffect, useRef, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { cadastrarCandidato, buscarRegioes } from '../../../lib/appbitApi';
@@ -25,6 +25,13 @@ const SKILLS_SUGERIDAS = [
 
 const NIVEIS = ['Estágio', 'Júnior', 'Pleno', 'Sênior', 'Especialista'];
 const MODELOS = ['Remoto', 'Híbrido', 'Presencial'];
+const ETAPAS_CADASTRO = [
+  'Dados pessoais',
+  'Perfil profissional',
+  'Competências',
+  'Diversidade e privacidade',
+  'Revisão final',
+];
 
 const DIVERSIDADES = [
   'Nenhuma / Prefiro não informar',
@@ -52,15 +59,18 @@ export default function CadastroCandidato() {
   const [disponibilidade, setDisponibilidade] = useState('Híbrido');
   const [regiaoId, setRegiaoId] = useState<number>(1);
   const [regioes, setRegioes] = useState<RegiaoItem[]>([]);
-  const [skills, setSkills] = useState<string[]>(['React', 'TypeScript']);
+  const [skills, setSkills] = useState<string[]>([]);
   const [skillInput, setSkillInput] = useState('');
   const [diversidade, setDiversidade] = useState('Nenhuma / Prefiro não informar');
   const [consentimentoLgpd, setConsentimentoLgpd] = useState(false);
+  const [etapaAtual, setEtapaAtual] = useState(1);
 
   // Estados de controle e feedback
   const [loading, setLoading] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [sucesso, setSucesso] = useState<CandidatoCadastroResponse | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const etapaTituloRef = useRef<HTMLHeadingElement>(null);
 
   // Carrega lista de regiões
   useEffect(() => {
@@ -85,6 +95,12 @@ export default function CadastroCandidato() {
     carregarRegioes();
   }, []);
 
+  useEffect(() => {
+    if (etapaAtual > 1) {
+      etapaTituloRef.current?.focus();
+    }
+  }, [etapaAtual]);
+
   const toggleSkill = (skill: string) => {
     if (skills.includes(skill)) {
       setSkills(skills.filter((s) => s !== skill));
@@ -106,6 +122,51 @@ export default function CadastroCandidato() {
 
   const removeSkill = (skillToRemove: string) => {
     setSkills(skills.filter((s) => s !== skillToRemove));
+  };
+
+  const avancarEtapa = () => {
+    setErro(null);
+    if (!formRef.current?.reportValidity()) {
+      return;
+    }
+
+    if (etapaAtual === 1) {
+      if (!nome.trim()) {
+        setErro('Por favor, informe seu nome completo.');
+        return;
+      }
+      if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/.test(password)) {
+        setErro('A senha deve ter ao menos 8 caracteres, com maiúscula, minúscula e número.');
+        return;
+      }
+      if (password !== confirmPassword) {
+        setErro('As senhas informadas não combinam.');
+        return;
+      }
+    }
+
+    if (etapaAtual === 2 && !cargo.trim()) {
+      setErro('Por favor, informe o cargo desejado.');
+      return;
+    }
+
+    setEtapaAtual((atual) => Math.min(atual + 1, ETAPAS_CADASTRO.length));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const voltarEtapa = () => {
+    setErro(null);
+    setEtapaAtual((atual) => Math.max(atual - 1, 1));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleWizardSubmit = (e: FormEvent) => {
+    if (etapaAtual < ETAPAS_CADASTRO.length) {
+      e.preventDefault();
+      avancarEtapa();
+      return;
+    }
+    void handleSubmit(e);
   };
 
   const handleSubmit = async (e: FormEvent) => {
@@ -276,28 +337,50 @@ export default function CadastroCandidato() {
               </p>
             </header>
 
-            {/* Banner de Blind Screening / LGPD */}
-            <div className="portal-banner-esg">
-              <div className="portal-banner-icon">🛡️</div>
-              <div className="portal-banner-text">
-                <h4>Garantia de Avaliação Cega (Blind Screening)</h4>
-                <p>
-                  No App BiT, suas competências técnicas e experiências vêm em primeiro lugar.
-                  Suas informações de contato e nome completo permanecem protegidos durante a triagem inicial,
-                  eliminando vieses inconscientes no processo de seleção.
-                </p>
+            {etapaAtual === 1 && (
+              <div className="portal-banner-esg">
+                <div className="portal-banner-icon">🛡️</div>
+                <div className="portal-banner-text">
+                  <h4>Garantia de Avaliação Cega (Blind Screening)</h4>
+                  <p>
+                    No App BiT, suas competências técnicas e experiências vêm em primeiro lugar.
+                    Suas informações de contato e nome completo permanecem protegidos durante a triagem inicial,
+                    eliminando vieses inconscientes no processo de seleção.
+                  </p>
+                </div>
               </div>
-            </div>
+            )}
 
             {erro && (
-              <div className="portal-error-alert">
+              <div className="portal-error-alert" role="alert">
                 <span>⚠️</span>
                 <span>{erro}</span>
               </div>
             )}
 
-            <form onSubmit={handleSubmit}>
-              {/* Seção 1: Dados Pessoais */}
+            <form ref={formRef} onSubmit={handleWizardSubmit}>
+              <div className="portal-step-progress">
+                <div className="portal-step-meta" aria-live="polite" aria-atomic="true">
+                  <span>Etapa {etapaAtual} de {ETAPAS_CADASTRO.length}</span>
+                  <h2 ref={etapaTituloRef} tabIndex={-1}>{ETAPAS_CADASTRO[etapaAtual - 1]}</h2>
+                </div>
+                <div
+                  className="portal-progress-track"
+                  role="progressbar"
+                  aria-label="Progresso do cadastro"
+                  aria-valuemin={1}
+                  aria-valuemax={ETAPAS_CADASTRO.length}
+                  aria-valuenow={etapaAtual}
+                  aria-valuetext={`Etapa ${etapaAtual} de ${ETAPAS_CADASTRO.length}: ${ETAPAS_CADASTRO[etapaAtual - 1]}`}
+                >
+                  <div
+                    className="portal-progress-fill"
+                    style={{ width: `${(etapaAtual / ETAPAS_CADASTRO.length) * 100}%` }}
+                  />
+                </div>
+              </div>
+
+              {etapaAtual === 1 && (
               <section className="portal-section">
                 <h3 className="portal-section-title">
                   <span className="section-num">1</span>
@@ -395,8 +478,9 @@ export default function CadastroCandidato() {
                   />
                 </div>
               </section>
+              )}
 
-              {/* Seção 2: Perfil Profissional */}
+              {etapaAtual === 2 && (
               <section className="portal-section">
                 <h3 className="portal-section-title">
                   <span className="section-num">2</span>
@@ -481,8 +565,9 @@ export default function CadastroCandidato() {
                   </select>
                 </div>
               </section>
+              )}
 
-              {/* Seção 3: Habilidades & Skills */}
+              {etapaAtual === 3 && (
               <section className="portal-section">
                 <h3 className="portal-section-title">
                   <span className="section-num">3</span>
@@ -545,8 +630,10 @@ export default function CadastroCandidato() {
                   </div>
                 </div>
               </section>
+              )}
 
-              {/* Seção 4: Diversidade & Inclusão (ESG) */}
+              {etapaAtual === 4 && (
+              <>
               <section className="portal-section">
                 <h3 className="portal-section-title">
                   <span className="section-num">4</span>
@@ -577,7 +664,6 @@ export default function CadastroCandidato() {
                 </div>
               </section>
 
-              {/* Seção 5: LGPD e Consentimento */}
               <section className="portal-section">
                 <div className="portal-lgpd-box">
                   <input
@@ -596,16 +682,79 @@ export default function CadastroCandidato() {
                   </label>
                 </div>
               </section>
+              </>
+              )}
 
-              {/* Ações */}
-              <div className="portal-actions">
-                <button
-                  type="submit"
-                  className="portal-submit-btn"
-                  disabled={loading}
-                >
-                  {loading ? 'Criando sua conta e perfil...' : 'Criar conta e concluir cadastro →'}
-                </button>
+              {etapaAtual === 5 && (
+                <div className="portal-review">
+                  <section className="portal-review-section" aria-labelledby="review-personal-title">
+                    <h3 id="review-personal-title">Dados pessoais</h3>
+                    <dl>
+                      <div><dt>Nome</dt><dd>{nome}</dd></div>
+                      <div><dt>E-mail</dt><dd>{email}</dd></div>
+                      <div><dt>Telefone</dt><dd>{telefone || 'Não informado'}</dd></div>
+                      <div><dt>LinkedIn / Portfólio</dt><dd>{linkedin || 'Não informado'}</dd></div>
+                    </dl>
+                  </section>
+                  <section className="portal-review-section" aria-labelledby="review-profile-title">
+                    <h3 id="review-profile-title">Perfil profissional</h3>
+                    <dl>
+                      <div><dt>Cargo desejado</dt><dd>{cargo}</dd></div>
+                      <div><dt>Senioridade</dt><dd>{nivel}</dd></div>
+                      <div><dt>Experiência</dt><dd>{anosExperiencia} {anosExperiencia === 1 ? 'ano' : 'anos'}</dd></div>
+                      <div><dt>Modalidade</dt><dd>{disponibilidade}</dd></div>
+                      <div>
+                        <dt>Região</dt>
+                        <dd>{regioes.find((regiao) => regiao.id === Number(regiaoId))?.municipio || 'Florianópolis'}</dd>
+                      </div>
+                    </dl>
+                  </section>
+                  <section className="portal-review-section" aria-labelledby="review-skills-title">
+                    <h3 id="review-skills-title">Competências</h3>
+                    <p>{skills.length > 0 ? skills.join(', ') : 'Nenhuma competência informada'}</p>
+                  </section>
+                  <section className="portal-review-section" aria-labelledby="review-diversity-title">
+                    <h3 id="review-diversity-title">Diversidade e privacidade</h3>
+                    <dl>
+                      <div><dt>Autodeclaração</dt><dd>{diversidade}</dd></div>
+                      <div><dt>Consentimento LGPD</dt><dd>{consentimentoLgpd ? 'Aceito' : 'Pendente'}</dd></div>
+                    </dl>
+                  </section>
+                  <p className="portal-review-note">Confira os dados antes de criar sua conta. Sua senha não é exibida nesta revisão.</p>
+                </div>
+              )}
+
+              <div className="portal-actions portal-wizard-actions">
+                {etapaAtual > 1 && (
+                  <button
+                    type="button"
+                    className="portal-step-back-btn"
+                    onClick={voltarEtapa}
+                    disabled={loading}
+                  >
+                    ← Voltar
+                  </button>
+                )}
+                {etapaAtual < ETAPAS_CADASTRO.length ? (
+                  <button
+                    type="button"
+                    className="portal-submit-btn"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      avancarEtapa();
+                    }}
+                  >
+                    {etapaAtual === 4 ? 'Revisar cadastro →' : 'Continuar →'}
+                  </button>
+                ) : (
+                  <button
+                    type="submit"
+                    className="portal-submit-btn"
+                    disabled={loading}
+                  >
+                    {loading ? 'Criando sua conta e perfil...' : 'Criar conta e concluir cadastro →'}
+                  </button>
+                )}
               </div>
             </form>
           </>

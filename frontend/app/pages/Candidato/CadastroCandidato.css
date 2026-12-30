@@ -158,6 +158,46 @@
   padding-bottom: 0;
 }
 
+.portal-step-progress {
+  margin-bottom: 28px;
+}
+
+.portal-step-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+  color: var(--color-text-subtle);
+  font-size: 13px;
+}
+
+.portal-step-meta h2 {
+  margin: 0;
+  color: var(--color-brand-primary);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.portal-step-meta h2:focus {
+  outline: 2px solid var(--color-brand-focus);
+  outline-offset: 4px;
+}
+
+.portal-progress-track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-brand-soft);
+}
+
+.portal-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-brand-primary), var(--color-brand-accent));
+  transition: width 0.25s ease;
+}
+
 .portal-section-title {
   display: flex;
   align-items: center;
@@ -346,6 +386,96 @@
   flex-direction: column;
   gap: 12px;
   margin-top: 24px;
+}
+
+.portal-wizard-actions {
+  flex-direction: row;
+  align-items: center;
+}
+
+.portal-wizard-actions .portal-submit-btn {
+  flex: 1;
+}
+
+.portal-step-back-btn {
+  min-width: 120px;
+  height: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--color-border-control);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text-strong);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.portal-step-back-btn:hover:not(:disabled) {
+  border-color: var(--color-brand-soft-border);
+  background: var(--color-brand-wash);
+}
+
+.portal-step-back-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.portal-review {
+  display: grid;
+  gap: 12px;
+}
+
+.portal-review-section {
+  padding: 16px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.portal-review-section h3 {
+  margin: 0 0 10px;
+  color: var(--color-heading);
+  font-size: 14px;
+}
+
+.portal-review-section dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.portal-review-section dl > div {
+  display: grid;
+  grid-template-columns: minmax(100px, 0.7fr) minmax(0, 1.3fr);
+  gap: 12px;
+  font-size: 13px;
+}
+
+.portal-review-section dt {
+  color: var(--color-text-subtle);
+}
+
+.portal-review-section dd {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.portal-review-section p {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.portal-review-note {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .portal-submit-btn {
